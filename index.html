@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoot's Birthday Night</title>
+<meta name="claude:search" content="Hoot's Birthday Night is a storybook learning game about accounts payable. An owl flies from tree to tree on her birthday night, inviting a squirrel, foxes, a bear, deer and a hedgehog, and each friend joins after the player answers questions on purchase-to-pay, MM and FI invoices, three-way matching, non-PO coding and master data. It ends in a woodland birthday party with cake, lanterns and confetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a bedtime picture book that quietly teaches accounts payable
+   IDEA: each chapter is a page of the book; each tree on the night path is a station
+   PICTURE: moonlit Whisperwood with Hoot flying tree to tree and friends gathering behind her
+   COLOUR/TYPE: pine-night ground, moon cream, party pink, owl caramel; Fredoka + Nunito + IBM Plex Mono
+   LAYOUT: night scene band on top, a cream book page below; play = document left, question right */
+:root{color-scheme:dark;--bg:#10242A;--bg2:#163238;--night:#E9E2D2;--nmut:#A9BDB7;
+--page:#FFF7E8;--page2:#F7ECD6;--ink:#2B2118;--mut:#6E6153;--line:#E6D6B8;
+--party:#E8487A;--moon:#FFE7A3;--moss:#2E6B57;--good:#1F7A4A;--goodBg:#E2F4E6;--bad:#B5303A;--badBg:#FBE3E3;
+--fd:'Fredoka',ui-rounded,system-ui,sans-serif;--fb:'Nunito',system-ui,-apple-system,sans-serif;--fm:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--night);font:16px/1.55 var(--fb);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[data-f]:focus-visible{outline:3px solid var(--party);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(16px,4vw);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{font:700 22px/1 var(--fd);display:flex;align-items:center;gap:8px;margin-right:auto;background:none;border:0;padding:4px 0;color:var(--moon)}
+.brand svg{width:30px;height:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font:700 14px/1 var(--fb);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip b{font-family:var(--fd);color:var(--moon)}
+main{max-width:1240px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(14px,3vw) 48px}
+.sky{border-radius:22px;overflow:hidden;background:#0B1C22;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.sky svg{display:block;width:100%;height:auto}
+.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.fly{transition:transform 1.4s cubic-bezier(.45,.05,.3,1)}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:46px;font:700 16px var(--fb);background:var(--party);color:#fff;box-shadow:0 3px 0 #A62A55}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none;opacity:.85}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header class="top">
+  <button class="brand" id="home" aria-label="Back to the story map"><svg id="logo" viewBox="-30 -92 60 96" aria-hidden="true"></svg>Hoot's Birthday Night</button>
+  <div class="chips"><span class="chip">Score <b id="sc">0</b></span><span class="chip">Friends <b id="fr">0</b>/7</span><span class="chip" id="stn">Story map</span></div>
+</header>
+<main>
+<style>
+.cover{display:grid;gap:clamp(16px,2.5vw,26px)}
+.book{background:var(--page);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 4px 0 var(--line)}
+.book h1{font:700 clamp(32px,4.6vw,50px)/1.05 var(--fd);margin:0 0 12px;text-wrap:balance;color:#3A2A6B}
+.book .lead{font-size:clamp(17px,1.6vw,19px);max-width:68ch;margin:0 0 14px}
+.small{font-size:13.5px;color:var(--mut)}
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.leaf{text-align:left;background:var(--bg2);color:var(--night);border:2px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 14px;min-height:150px;display:flex;flex-direction:column;gap:4px}
+.leaf .ic{width:46px;height:46px}
+.leaf .n{font:600 13px/1 var(--fb);color:var(--nmut)}
+.leaf .t{font:700 19px/1.15 var(--fd);color:var(--moon)}
+.leaf .d{font-size:14px;color:var(--nmut);flex:1}
+.leaf .s{font:700 13px/1 var(--fb)}
+.leaf.done{border-color:#5ED69A}.leaf.done .s{color:#5ED69A}
+.leaf.next{border-color:var(--party);box-shadow:0 0 0 3px rgba(232,72,122,.3)}
+.leaf:disabled{opacity:.5;cursor:not-allowed}
+.maph{font:700 24px/1.1 var(--fd);color:var(--moon);margin:8px 0 0}
+</style>
+<section id="intro" class="cover">
+  <div class="sky" id="skyIntro"></div>
+  <div class="book">
+    <h1>Tonight is Hoot's birthday, and she needs her friends.</h1>
+    <p class="lead">Deep in Whisperwood the moon is round as a cake. Hoot the owl blinks awake and remembers: it's her birthday! She flies from tree to tree to invite her friends to her party. But every friend is busy with a little task and asks Hoot to help first. Each task is a piece of accounts payable. Once it's done, the friend joins Hoot on her way to the party.</p>
+    <p class="lead">And you? Would you like to join Hoot's birthday party too? Help her friends along the way, and a slice of birthday cake is waiting for you at the end. Each friend shares their notes, and Hoot always has a hint ready.</p>
+    <p class="lead" style="font-weight:800;color:#3A2A6B">So spread your wings: let's fly to the celebration!</p>
+    <p class="small">Five chapters, 34 questions on purchase-to-pay, MM and FI invoices, matching and non-PO coding. About 5 minutes per chapter. Every company on the invoices is a playful animal twist, not a real customer, and all amounts are made up.</p>
+    <div class="row"><button class="btn" id="go">Let's fly!</button><button class="btn ghost" id="reset">Start the story over</button></div>
+  </div>
+  <h2 class="maph">The path through Whisperwood</h2>
+  <div class="trees" id="stops"></div>
+</section>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,26px);align-items:start;margin-top:clamp(14px,2vw,22px)}
+.desk{background:var(--bg2);border-radius:20px;padding:clamp(10px,1.8vw,18px)}
+.paper{background:#FFFEF9;color:#23262B;border-radius:8px;padding:clamp(14px,2.4vw,24px);box-shadow:0 10px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.45}
+.paper h3{margin:0;font:700 18px/1.2 var(--fb)}
+.paper .mono{font-family:var(--fm);font-size:13px}
+.paper .mut{color:#686C74;font-size:12.5px}
+.paper .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #E4E1D8;padding-bottom:10px;margin-bottom:10px}
+.paper table{width:100%;border-collapse:collapse;font-size:13px}
+.paper th{text-align:left;font-weight:700;color:#686C74;border-bottom:1px solid #E4E1D8;padding:4px}
+.paper td{padding:5px 4px;border-bottom:1px solid #E4E1D8;vertical-align:top}
+.paper .num{text-align:right;white-space:nowrap;font-family:var(--fm)}
+.paper .tot{display:grid;grid-template-columns:auto auto;justify-content:end;gap:2px 18px;margin-top:8px}
+.paper ul{margin:8px 0 0;padding-left:18px}
+.tag{display:inline-block;font:700 11px/1 var(--fb);padding:4px 7px;border-radius:6px;background:#EDEBE4;color:#4A4D55}
+[data-f]{border-radius:4px}
+.picking [data-f]{cursor:pointer;background:rgba(255,231,163,.55);outline:1px dashed rgba(232,72,122,.55)}
+.picking [data-f]:hover{background:rgba(255,209,102,.8)}
+[data-f].hit{background:#C9F0D8!important;outline:2px solid #1F7A4A!important}
+[data-f].miss{background:#F8D0D0!important;outline:2px solid #B5303A!important}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio .paper{padding:12px}.trio h4{margin:0 0 2px;font:700 14px/1.2 var(--fb)}.trio .q{font-size:12px;color:#686C74;margin-bottom:8px}
+@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.memo p{margin:8px 0}
+.task{background:var(--page);color:var(--ink);border-radius:20px;padding:clamp(16px,2.4vw,24px);display:flex;flex-direction:column;gap:14px}
+.who{display:flex;gap:12px;align-items:flex-start}
+.who svg{width:58px;height:58px;flex:none}
+.bubble{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-size:15.5px}
+.ask{font:600 clamp(20px,2.3vw,24px)/1.25 var(--fd);margin:0;text-wrap:balance}
+.meta{font:700 13px/1 var(--fb);color:var(--mut)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px;line-height:1.35}
+.opt:hover:not(:disabled){border-color:#3A2A6B}
+.opt.on{border-color:#3A2A6B;background:#EEEAF8}
+.opt.ok{border-color:var(--good);background:var(--goodBg)}.opt.no{border-color:var(--bad);background:var(--badBg);opacity:.75}
+.opt:disabled{cursor:default}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:50px;padding:8px;border:2px dashed var(--line);border-radius:14px}
+.seq span{background:#3A2A6B;color:#fff;border-radius:10px;padding:6px 10px;font-size:14px}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.sortrow.ok{border-color:var(--good)}.sortrow.no{border-color:var(--bad)}
+.bk{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bk button{border:2px solid var(--line);background:var(--page2);border-radius:10px;padding:6px 12px;min-height:42px;font-size:14px;font-weight:700}
+.bk button.on{background:#3A2A6B;border-color:#3A2A6B;color:#fff}
+@media(max-width:520px){.sortrow{grid-template-columns:minmax(0,1fr)}.bk{justify-content:flex-start}}
+.numin{font:600 18px var(--fm);padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);width:10ch;min-height:46px}
+.fb{border-radius:14px;padding:12px 14px;font-size:15px}
+.fb.ok{background:var(--goodBg);border:2px solid var(--good)}.fb.no{background:var(--badBg);border:2px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.task .btn.ghost{color:var(--ink)}
+details.rule{background:var(--page2);border-radius:14px;padding:10px 14px}
+details.rule summary{cursor:pointer;font-weight:800}
+details.rule ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.pbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--party)}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="play" hidden>
+  <div class="sky" id="skyPlay"></div>
+  <div class="play"><div class="desk" id="doc"></div><div class="task" id="task"></div></div>
+</section>
+
+<style>
+.end{display:grid;gap:clamp(14px,2vw,22px)}
+.end .book{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.end h2{font:700 clamp(30px,4.4vw,46px)/1.05 var(--fd);margin:0;color:#3A2A6B;text-wrap:balance}
+.end .big{font:700 clamp(40px,7vw,64px)/1 var(--fd);color:var(--party)}
+.end .story{font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin:0}
+.conf rect{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(380px)}}
+.flick{animation:fl 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes fl{50%{transform:scaleY(.8)}}
+</style>
+<style>
+.hintbox{background:#FFF3C4;border:2px dashed #E0B43A;border-radius:14px;padding:10px 14px;font-size:15px}
+.hintbox b{color:#8A5A00}
+.win{position:relative;overflow:hidden;background:linear-gradient(135deg,#E2F4E6,#FFF7E8);border:2px solid var(--good);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.win svg.ani{width:54px;height:54px}
+.win h3{margin:0;font:700 20px/1.15 var(--fd);color:var(--good)}
+.win .st{margin:2px 0 6px;font-style:italic;color:#4E5E3A}
+.win p{margin:0}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;animation:spark .9s ease-out forwards;pointer-events:none}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@keyframes spark{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.loot{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font:700 13px var(--fb);color:var(--mut)}
+.loot svg{width:22px;height:22px}.loot svg.off{opacity:.22;filter:grayscale(1)}
+.loot svg.new{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.sortrow .mark{font:700 13px var(--fb);color:var(--good);white-space:nowrap}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt.done{border-color:var(--good);background:var(--goodBg);opacity:.6}
+.diagram svg{width:100%;height:auto;display:block}
+</style>
+<style>
+.invite{margin:0;padding:10px 14px;border-radius:14px;background:#2F2457;color:#FFF4D6;font-style:italic;font-size:15.5px}
+.fin{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,22,26,.78);overflow:hidden}
+.fin .rain i{position:absolute;top:-30px;display:block;animation:rain linear infinite}
+@keyframes rain{to{transform:translateY(110vh) rotate(var(--r))}}
+.fin .card{position:relative;max-width:560px;width:100%;background:var(--page);color:var(--ink);border-radius:26px;padding:clamp(20px,4vw,34px);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.fin h2{font:700 clamp(30px,5vw,44px)/1.05 var(--fd);color:#3A2A6B;margin:6px 0}
+.fin .slice{width:150px;height:120px;margin:0 auto}
+.fin .big{font:700 clamp(36px,6vw,54px)/1 var(--fd);color:var(--party)}
+.fin p{margin:8px 0}
+</style>
+<section id="end" hidden class="end"><div class="sky" id="skyEnd"></div><div class="book" id="endbox"></div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- original woodland characters (feet at 0,0) ---------- */
+const owl=(hat)=>`<path d="M-21 -56 L-15 -76 L-6 -62Z M21 -56 L15 -76 L6 -62Z" fill="#8E5A2E"/>
+<ellipse cy="-34" rx="26" ry="32" fill="#C98B4F"/>
+<ellipse cx="-24" cy="-30" rx="8" ry="17" fill="#A8693A" transform="rotate(14 -24 -30)"/><ellipse cx="24" cy="-30" rx="8" ry="17" fill="#A8693A" transform="rotate(-14 24 -30)"/>
+<ellipse cy="-21" rx="17" ry="18" fill="#F6E3C4"/>
+<path d="M-11 -28 q3 4 6 0 q3 4 6 0 q3 4 6 0 M-14 -20 q3 4 6 0 q3 4 6 0 q3 4 6 0 q3 4 6 0 M-11 -12 q3 4 6 0 q3 4 6 0 q3 4 6 0" fill="none" stroke="#DDBB8E" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="-10" cy="-47" r="11" fill="#F6E3C4"/><circle cx="10" cy="-47" r="11" fill="#F6E3C4"/>
+<circle cx="-10" cy="-47" r="6.5" fill="#2B1B12"/><circle cx="10" cy="-47" r="6.5" fill="#2B1B12"/><circle cx="-8" cy="-50" r="2" fill="#fff"/><circle cx="12" cy="-50" r="2" fill="#fff"/>
+<path d="M-4 -40 L4 -40 L0 -33Z" fill="#F29A2E"/>
+<ellipse cx="-11" cy="-21" rx="3.5" ry="2" fill="#F4A9A0" opacity=".7"/>
+<ellipse cx="-8" cy="-2" rx="6" ry="3" fill="#F29A2E"/><ellipse cx="8" cy="-2" rx="6" ry="3" fill="#F29A2E"/>
+${hat?`<path d="M-9 -63 L2 -90 L11 -63Z" fill="#E8487A"/><path d="M-6 -70 L9 -70" stroke="#FFE7A3" stroke-width="2.5"/><circle cx="2" cy="-90" r="3.5" fill="#FFE7A3"/>`:''}`;
+const squirrel=()=>`<path d="M6 -6 C30 -8 36 -42 20 -54 C8 -62 -2 -50 8 -42 C18 -32 18 -18 6 -14Z" fill="#B9562A"/>
+<ellipse cx="-3" cy="-15" rx="10" ry="14" fill="#D9773B"/><ellipse cx="-5" cy="-12" rx="5" ry="8" fill="#F3D2AE"/>
+<circle cx="-7" cy="-33" r="9" fill="#D9773B"/><path d="M-11 -40 L-9 -48 L-4 -41Z" fill="#B9562A"/>
+<circle cx="-10" cy="-34" r="1.8" fill="#2B1B12"/><circle cx="-15" cy="-31" r="1.4" fill="#2B1B12"/>
+<ellipse cx="-12" cy="-18" rx="3.5" ry="4" fill="#8B5A2B"/><path d="M-15.5 -21 h7" stroke="#5C3A1A" stroke-width="2.5" stroke-linecap="round"/>`;
+const fox=()=>`<path d="M14 -14 C34 -16 40 -30 30 -36 C34 -24 24 -20 14 -20Z" fill="#E8772E"/><path d="M30 -36 C38 -32 36 -26 33 -25 C35 -29 33 -33 30 -36Z" fill="#fff"/>
+<ellipse cy="-15" rx="17" ry="11" fill="#E8772E"/><rect x="-12" y="-7" width="4" height="7" rx="2" fill="#3B2A22"/><rect x="7" y="-7" width="4" height="7" rx="2" fill="#3B2A22"/>
+<path d="M-31 -34 L-3 -34 L-17 -15Z" fill="#E8772E"/><path d="M-24 -25 L-10 -25 L-17 -15Z" fill="#fff"/>
+<path d="M-31 -34 L-28 -47 L-22 -34Z M-12 -34 L-6 -47 L-3 -34Z" fill="#E8772E"/><path d="M-29 -42 L-28 -47 L-26 -42Z M-7 -42 L-6 -47 L-4 -42Z" fill="#3B2A22"/>
+<circle cx="-22" cy="-29" r="1.8" fill="#2B1B12"/><circle cx="-12" cy="-29" r="1.8" fill="#2B1B12"/><circle cx="-17" cy="-16" r="1.8" fill="#2B1B12"/>`;
+const bear=(sleep)=>`<ellipse cy="-24" rx="25" ry="24" fill="#7A4E2D"/><ellipse cy="-18" rx="13" ry="14" fill="#A87850"/>
+<circle cx="-13" cy="-64" r="7" fill="#7A4E2D"/><circle cx="13" cy="-64" r="7" fill="#7A4E2D"/><circle cx="-13" cy="-64" r="3.5" fill="#C79A6B"/><circle cx="13" cy="-64" r="3.5" fill="#C79A6B"/>
+<circle cy="-52" r="16" fill="#7A4E2D"/><ellipse cy="-46" rx="8" ry="6" fill="#C79A6B"/><ellipse cy="-49" rx="3" ry="2.2" fill="#2B1B12"/>
+${sleep?`<path d="M-9 -56 q3 3 6 0 M3 -56 q3 3 6 0" fill="none" stroke="#2B1B12" stroke-width="1.8" stroke-linecap="round"/><text x="14" y="-74" font-family="Fredoka,sans-serif" font-size="13" fill="#FFE7A3">z z</text>`:`<circle cx="-6" cy="-56" r="2.2" fill="#2B1B12"/><circle cx="6" cy="-56" r="2.2" fill="#2B1B12"/><path d="M-3 -42 q3 4 6 0" fill="#E8487A"/>`}`;
+const deer=()=>`<rect x="-16" y="-24" width="4" height="24" rx="2" fill="#8B5A34"/><rect x="-6" y="-24" width="4" height="24" rx="2" fill="#8B5A34"/><rect x="6" y="-24" width="4" height="24" rx="2" fill="#8B5A34"/><rect x="14" y="-24" width="4" height="24" rx="2" fill="#8B5A34"/>
+<ellipse cy="-30" rx="22" ry="12" fill="#C68B59"/><circle cx="-8" cy="-33" r="2" fill="#F6E3C4"/><circle cx="2" cy="-35" r="2" fill="#F6E3C4"/><circle cx="10" cy="-31" r="2" fill="#F6E3C4"/><circle cx="-2" cy="-28" r="1.6" fill="#F6E3C4"/>
+<path d="M-24 -32 l-4 -4" stroke="#C68B59" stroke-width="5" stroke-linecap="round"/>
+<path d="M14 -36 L20 -52 L28 -50 L22 -34Z" fill="#C68B59"/><ellipse cx="26" cy="-54" rx="8" ry="6.5" fill="#C68B59"/><ellipse cx="32" cy="-52" rx="3" ry="2.4" fill="#2B1B12"/>
+<circle cx="25" cy="-56" r="1.6" fill="#2B1B12"/><path d="M19 -58 L13 -62 L18 -55Z" fill="#B3784A"/>
+<path d="M22 -60 L19 -72 M19 -68 L15 -71 M27 -60 L30 -72 M30 -67 L34 -70" stroke="#6B4A2E" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+const hedgehog=()=>`<path d="M-22 0 Q-24 -30 4 -32 Q28 -30 26 0Z" fill="#6B4A2E"/><path d="M-16 -18 L-24 -26 L-12 -26 L-14 -36 L-4 -30 L0 -41 L6 -32 L14 -40 L15 -29 L26 -33 L22 -21 L31 -18 L25 -8 L30 0 L20 -2" fill="#4E3320"/>
+<path d="M-24 0 Q-26 -20 -10 -21 Q-4 -10 -7 0Z" fill="#E8C9A0"/><path d="M-23 -11 L-37 -7 L-23 -3Z" fill="#E8C9A0"/><circle cx="-37" cy="-7" r="2.6" fill="#2B1B12"/><circle cx="-17" cy="-13" r="2" fill="#2B1B12"/><circle cx="-16.4" cy="-13.7" r=".7" fill="#fff"/><ellipse cx="-20" cy="-7" rx="2.6" ry="1.6" fill="#F4A9A0" opacity=".8"/>
+<ellipse cx="-12" cy="0" rx="5" ry="2.4" fill="#C79A6B"/><ellipse cx="12" cy="0" rx="5" ry="2.4" fill="#C79A6B"/><circle cx="8" cy="-30" r="3" fill="#5B2A6E"/><circle cx="11" cy="-28" r="2.6" fill="#7A3A8E"/>`;
+const bush=(x)=>`<g>${[[-34,250,22],[-12,240,26],[14,244,24],[34,252,18],[0,256,22]].map(([dx,y,r])=>`<circle cx="${x+dx}" cy="${y}" r="${r}" fill="#24523F"/>`).join('')}${[[-30,244],[-18,232],[4,238],[22,246],[30,236],[-4,252]].map(([dx,y])=>`<circle cx="${x+dx}" cy="${y}" r="3.4" fill="#6B2E86"/>`).join('')}</g>`;
+const ART={owl:()=>owl(true),squirrel,fox,bear:()=>bear(false),deer,hedgehog};
+const icon=(a,vb)=>`<svg viewBox="${vb||'-40 -95 80 100'}" aria-hidden="true">${ART[a]()}</svg>`;
+$('#logo').innerHTML=owl(true);
+
+/* ---------- the night scene ---------- */
+const TX=[80,220,365,510,640,800],GY=272;
+const PERCH=[[104,150],[242,136],[387,128],[510,200],[650,212],[790,256]];
+const rnd=(i)=>((Math.sin(i*99.1)*43758.5)%1+1)%1;
+const stars=Array.from({length:46},(_,i)=>`<circle class="${i%3?'':'tw'}" style="animation-delay:${(i%7)*.4}s" cx="${(rnd(i)*900).toFixed(0)}" cy="${(rnd(i+50)*150).toFixed(0)}" r="${(0.6+rnd(i+9)*1.3).toFixed(1)}" fill="#FFF6D8"/>`).join('');
+const tree=(x,kind)=>{
+  if(kind==='oak')return `<rect x="${x-9}" y="140" width="18" height="${GY-140}" rx="5" fill="#4A3424"/><path d="M${x} 168 L${x+30} 152" stroke="#4A3424" stroke-width="7" stroke-linecap="round"/><circle cx="${x-30}" cy="120" r="40" fill="#24523F"/><circle cx="${x+26}" cy="112" r="44" fill="#2A5E48"/><circle cx="${x}" cy="84" r="42" fill="#2F6A51"/><circle cx="${x-40}" cy="172" r="14" fill="#24523F"/>`;
+  if(kind==='birch')return `<rect x="${x-7}" y="110" width="14" height="${GY-110}" rx="4" fill="#E8E2D4"/><path d="M${x-7} 150 h7 M${x} 190 h7 M${x-7} 225 h6 M${x} 128 h6" stroke="#3B3A36" stroke-width="3"/><path d="M${x} 140 L${x+26} 132" stroke="#E8E2D4" stroke-width="5" stroke-linecap="round"/><ellipse cx="${x}" cy="96" rx="40" ry="50" fill="#3E7A52"/><ellipse cx="${x-18}" cy="80" rx="22" ry="28" fill="#4C8A5E"/>`;
+  if(kind==='pine')return `<rect x="${x-7}" y="200" width="14" height="${GY-200}" fill="#4A3424"/><path d="M${x} 50 L${x+44} 130 L${x-44} 130Z M${x} 90 L${x+54} 180 L${x-54} 180Z M${x} 130 L${x+62} 214 L${x-62} 214Z" fill="#1F4A3A"/><path d="M${x} 50 L${x+44} 130 L${x} 130Z M${x} 90 L${x+54} 180 L${x} 180Z M${x} 130 L${x+62} 214 L${x} 214Z" fill="#1A3F32"/>`;
+  if(kind==='willow')return `<rect x="${x-50-8}" y="150" width="14" height="${GY-150}" rx="5" fill="#4A3424"/><ellipse cx="${x-50}" cy="140" rx="46" ry="34" fill="#356B4F"/>${[...Array(7)].map((_,k)=>`<path d="M${x-86+k*12} 150 q2 30 -2 ${50+(k%3)*10}" stroke="#3E7A58" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}`;
+  return '';
+};
+const glade=(party)=>`<path d="M720 150 Q790 180 880 146" stroke="#3B3A36" stroke-width="1.5" fill="none"/>${[740,762,786,810,834,858].map((x,k)=>`<circle cx="${x}" cy="${158+Math.sin(k)*6}" r="4.5" fill="${['#FFE7A3','#E8487A','#8FD3FF','#FFE7A3','#B7F0A0','#E8487A'][k]}" class="tw" style="animation-delay:${k*.3}s"/>`).join('')}
+<rect x="716" y="140" width="8" height="${GY-140}" fill="#4A3424"/><circle cx="720" cy="130" r="22" fill="#24523F"/><rect x="876" y="134" width="8" height="${GY-134}" fill="#4A3424"/><circle cx="880" cy="124" r="22" fill="#24523F"/>
+<rect x="770" y="236" width="80" height="8" rx="3" fill="#8B5A34"/><rect x="778" y="244" width="6" height="${GY-244}" fill="#6B4A2E"/><rect x="836" y="244" width="6" height="${GY-244}" fill="#6B4A2E"/>
+<rect x="790" y="214" width="40" height="22" rx="4" fill="#F7C6D4"/><rect x="796" y="198" width="28" height="16" rx="3" fill="#FFF3E0"/><path d="M790 222 q5 4 10 0 q5 4 10 0 q5 4 10 0 q5 4 10 0" stroke="#E8487A" stroke-width="2" fill="none"/>
+${[802,810,818].map(x=>`<rect x="${x-1.5}" y="188" width="3" height="10" fill="#8FD3FF"/>${party?`<ellipse class="flick" cx="${x}" cy="184" rx="2.6" ry="4.5" fill="#FFD166"/>`:''}`).join('')}`;
+const HOME={squirrel:[[48,172]],fox:[[192,GY],[252,GY]],bear:[[365,GY]],deer:[[470,GY],[552,GY]],hedgehog:[[640,GY]]};
+const ORDER=['squirrel','fox','bear','deer','hedgehog'];
+const put=(a,x,y,s,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${a==='bear0'?bear(true):ART[a]()}</g>`;
+function scene(cur,joined,opts={}){
+  /* cur: index 0-4 of where Hoot is; joined: number of chapters cleared */
+  const party=opts.party;
+  let homes='';
+  ORDER.forEach((a,i)=>{if(i>=joined)HOME[a].forEach(([x,y],k)=>homes+=put(a,x,y,a==='squirrel'?.8:.9,a==='fox'&&k===1))});
+  homes+=put('bear0',322,GY,.75)+put('bear0',408,GY,.7,true);
+  const crew=[];ORDER.slice(0,joined).forEach(a=>HOME[a].forEach(()=>crew.push(a)));
+  let gang='';
+  if(party){const spots=[[705,GY,1],[655,GY,0],[885,GY,1],[560,GY,0],[455,GY,0],[505,GY,0],[610,GY,0]];crew.forEach((a,k)=>gang+=put(a,spots[k][0],spots[k][1],.78,spots[k][2]))}
+  else{const bx=TX[cur]+10;crew.forEach((a,k)=>gang+=put(a,bx-k*34,GY+42,.5,true))}
+  const [px,py]=party?[742,GY]:PERCH[cur];const from=opts.from!=null?PERCH[opts.from]:[px,py];
+  const conf=party?`<g class="conf">${Array.from({length:40},(_,i)=>`<rect x="${(rnd(i+3)*900).toFixed(0)}" y="0" width="5" height="9" rx="1" fill="${['#E8487A','#FFE7A3','#8FD3FF','#B7F0A0'][i%4]}" style="animation-duration:${(3+rnd(i)*4).toFixed(1)}s;animation-delay:-${(rnd(i+7)*6).toFixed(1)}s"/>`).join('')}</g>`:'';
+  return `<svg viewBox="0 0 900 320" role="img" aria-label="${party?'Hoot\'s birthday party in the glade with all her friends':'Hoot flying through moonlit Whisperwood to invite her friends'}">
+<defs><radialGradient id="mg" cx=".82" cy=".18" r=".6"><stop offset="0" stop-color="#2C4F58"/><stop offset="1" stop-color="#0B1C22"/></radialGradient></defs>
+<rect width="900" height="320" fill="url(#mg)"/>${stars}
+<circle cx="700" cy="62" r="56" fill="#FFE7A3" opacity=".12"/><circle cx="700" cy="62" r="34" fill="#FFE7A3"/><circle cx="688" cy="54" r="6" fill="#F2D88C"/><circle cx="712" cy="72" r="4" fill="#F2D88C"/>
+<path d="M0 230 Q150 196 300 222 T600 214 T900 220 V320 H0Z" fill="#163A36"/>
+<rect y="${GY}" width="900" height="${320-GY}" fill="#1E4A3E"/><path d="M0 ${GY} H900" stroke="#2E6B57" stroke-width="3"/>
+${tree(TX[0],'oak')}${tree(TX[1],'birch')}${tree(TX[2],'pine')}${tree(TX[3]+50,'willow')}${bush(TX[4])}${glade(party)}
+${!party&&!opts.noPath?`<path d="M${PERCH.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="#FFE7A3" stroke-width="1.5" stroke-dasharray="3 7" opacity=".45"/>`:''}
+${homes}${gang}
+<g class="fly" id="hoot" style="transform:translate(${from[0]}px,${from[1]}px)" data-to="${px},${py}"><g transform="scale(${party?1.05:.85})">${owl(true)}</g></g>
+${conf}</svg>`;
+}
+function drawSky(el,cur,joined,opts){el.innerHTML=scene(cur,joined,opts);const h=el.querySelector('#hoot');if(h){const [x,y]=h.dataset.to.split(',');requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.transform=`translate(${x}px,${y}px)`))}}
+
+/* ---------- documents ---------- */
+const CUST=`<div><b>Bill to</b><br>Heidelbär Materials AG<br>Bärenzwinger 1, 69115 Heidelberg</div>`;
+const inv=(o)=>`<div class="paper"><div class="hd"><div><h3>${o.sup}</h3><div class="mut">${o.addr}</div></div><div class="mono" style="text-align:right">INVOICE<br>${o.no}<br>${o.date}</div></div>
+<div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:10px">${CUST}${o.ref?`<div class="mono" style="text-align:right">${o.ref}</div>`:''}</div>
+<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit €</th><th class="num">Net €</th></tr></thead><tbody>${o.lines.map(l=>`<tr><td>${l[0]}</td><td class="num">${l[1]}</td><td class="num">${l[2]}</td><td class="num">${l[3]}</td></tr>`).join('')}</tbody></table>
+<div class="tot"><span>Net</span><span class="num">${o.net}</span><span>VAT 19 %</span><span class="num">${o.vat}</span><b>Gross</b><b class="num">${o.gross}</b></div>
+${o.coding?`<div style="margin-top:12px;border:2px solid #C9D9F2;background:#F2F7FF;border-radius:6px;padding:8px 10px"><div class="mut" style="font-weight:700">Coding stamp (added by AP)</div><table><tr><td>GL account</td><td class="mono">${o.coding[0]}</td></tr><tr><td>Cost centre</td><td class="mono">${o.coding[1]}</td></tr></table></div>`:''}
+${o.foot?`<div class="mut" style="margin-top:12px;border-top:1px solid #E4E1D8;padding-top:8px">${o.foot}</div>`:''}</div>`;
+const memo=(o)=>`<div class="paper memo"><div class="hd"><div><span class="tag">${o.kind}</span><h3 style="margin-top:6px">${o.subj}</h3></div><div class="mut" style="text-align:right">${o.meta}</div></div><b>${o.from}</b>${o.body.map(p=>`<p>${p}</p>`).join('')}</div>`;
+const card=(o)=>`<div class="paper"><span class="tag">${o.kind}</span><h3 style="margin-top:6px">${o.title}</h3>${o.html}</div>`;
+const form=(kind,title,rows,foot)=>`<div class="paper"><div class="hd"><div><span class="tag">${kind}</span><h3 style="margin-top:6px">${title}</h3></div></div><table>${rows.map(r=>`<tr><td style="width:42%;color:#686C74">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>${foot?`<p class="mut" style="margin-top:10px">${foot}</p>`:''}</div>`;
+const p2p=['Need & purchase requisition','Choose the supplier','Purchase order','Goods receipt','Invoice receipt','Matching & approval','Payment','Booking & reconciliation'];
+const nonpo=['Capture the invoice & find the buyer','Code it: GL account & cost centre','Send it for approval','Budget owner checks & approves','Pay the supplier','Book & archive'];
+const trio=(a,b,c)=>`<div class="trio">${[a,b,c].map(p=>`<div class="paper"><h4>${p[0]}</h4><div class="q">${p[1]}</div><table>${p[2].map(r=>`<tr><td>${r[0]}</td><td class="num"${r[2]?` data-f="${r[2]}"`:''}>${r[1]}</td></tr>`).join('')}</table></div>`).join('')}</div>`;
+const OWN=['Requester','Procurement','Procurement','Receiving','AP clerk','AP + approver','AP + Treasury','GL accountant'];
+const p2pDiagram=()=>{const bx=(i)=>{const r=i<4?0:1,c=i%4,x=10+c*158,y=r?186:34;return `<g><rect x="${x}" y="${y}" width="142" height="78" rx="10" fill="${i===4||i===5?'#FFF3C4':'#FFFFFF'}" stroke="${i===4||i===5?'#E0B43A':'#D9D3C3'}" stroke-width="2"/><circle cx="${x+18}" cy="${y+18}" r="11" fill="#3A2A6B"/><text x="${x+18}" y="${y+22.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${i+1}</text><text x="${x+34}" y="${y+23}" font-size="12.5" font-weight="700" fill="#23262B" font-family="Nunito,sans-serif">${p2p[i].split(' & ')[0]}</text>${p2p[i].includes(' & ')?`<text x="${x+34}" y="${y+39}" font-size="12.5" font-weight="700" fill="#23262B" font-family="Nunito,sans-serif">&amp; ${p2p[i].split(' & ')[1]}</text>`:''}<text x="${x+12}" y="${y+66}" font-size="11.5" fill="#686C74" font-family="Nunito,sans-serif">${OWN[i]}</text>${c<3?`<path d="M${x+144} ${y+39} h10" stroke="#9C927C" stroke-width="2.5" marker-end="url(#ar)"/>`:''}</g>`};
+  return `<div class="paper diagram"><span class="tag">Diagram</span><h3 style="margin:6px 0 8px">Purchase-to-Pay, end to end</h3><svg viewBox="0 0 640 290" role="img" aria-label="Purchase-to-Pay in eight stages; the Hypatos Invoice Processing Workforce covers stages 5 and 6"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9C927C"/></marker></defs>
+  ${[0,1,2,3,4,5,6,7].map(bx).join('')}<path d="M630 73 V150 H40 V180" fill="none" stroke="#9C927C" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+  <rect x="3" y="160" width="318" height="112" rx="14" fill="none" stroke="#E8487A" stroke-width="2.5" stroke-dasharray="7 5"/><rect x="40" y="150" width="244" height="20" rx="10" fill="#E8487A"/><text x="162" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">Hypatos Invoice Processing Workforce</text>
+  <text x="330" y="284" font-size="11.5" fill="#686C74" font-family="Nunito,sans-serif">After stage 6 the invoice is handed over to the ERP.</text></svg></div>`};
+
+const DOCS={
+PR:()=>form('Purchase requisition','PR 1000452',[['Requested by','Marta Weber, Marketing'],['What','Roll-up banners for the trade fair, 6 pcs'],['Estimated cost','€ 840.00'],['Budget approved by','Head of Marketing'],['Next step','Sent to Procurement']],'An internal request: “we need this”. No supplier has seen it yet.'),
+PO:()=>form('Purchase order','PO 4500017732',[['To supplier','Salzgiraffe Stahl AG'],['From','Heidelbär Materials AG, Procurement'],['Buyer','Jonas Fink, Strategic Buying'],['Item','Cold-rolled steel coil 2.0 mm, 12 t'],['Agreed price','€ 820.00 per tonne']],'Once sent, a PO is binding: price and quantity are agreed.'),
+GR:()=>form('Goods receipt','GR 5000093310',[['PO reference','4500017732'],['Item','Cold-rolled steel coil 2.0 mm'],['Quantity received','12 t'],['Received at','Gate 2, Heidelberg plant'],['Booked by','Lea Krämer, Warehouse']],'Booked when the delivery arrives and has been checked.'),
+INBOX:()=>card({kind:'Shared mailbox',title:'invoices@heidelbaer-materials.example',html:`<table><thead><tr><th>From</th><th>Subject</th></tr></thead><tbody><tr><td>Salzgiraffe Stahl AG</td><td>Invoice SG-88213</td></tr><tr><td>Eule.ON Energie</td><td>Your electricity bill, November</td></tr><tr><td>KaDeMäh Immobilien</td><td>Rent December</td></tr><tr><td>Siemiau Hydraulik</td><td>Invoice SH-55021</td></tr></tbody></table><p class="mut" style="margin-top:8px">Every morning someone opens this mailbox, checks each invoice and gets it ready for payment.</p>`}),
+DIAG:p2pDiagram,
+PAY:()=>form('Payment run','Friday payment run',[['Prepared by','Accounts Payable'],['Released by','Treasury'],['Invoices','42 approved invoices due this week'],['Total','€ 318,450.20'],['After payment','Remittance advice sent to each supplier']],''),
+CLUES:()=>card({kind:'Clue card',title:'How the story of a purchase goes',html:`<ul><li>It always starts with someone <b>needing</b> something.</li><li>Before you can order, you <b>choose a supplier</b>.</li><li>The <b>order</b> comes before the <b>delivery</b>.</li><li>The supplier bills <b>after</b> delivering, then AP <b>checks and approves</b>.</li><li>Money goes out, and finally everything is <b>booked</b> in the ledger.</li></ul>`}),
+SAP:()=>card({kind:'SAP menu',title:'Two branches of the SAP menu',html:`<p class="mono" style="line-height:1.9">▸ Logistics<br>&nbsp;&nbsp;&nbsp;▸ <b>M</b>aterials <b>M</b>anagement → Purchasing, Purchase orders<br>▸ Accounting<br>&nbsp;&nbsp;&nbsp;▸ <b>F</b>inancial Accounting → General ledger, <b>I</b>nvoices</p><p class="mut">Finance teams use these module names as shorthand for two kinds of invoice.</p>`}),
+STEEL:()=>inv({sup:'Salzgiraffe Stahl AG',addr:'Hüttenweg 3, 38239 Salzgitter',no:'SG-88213',date:'03.12.2026',ref:'Your order no. 4500017732',lines:[['Cold-rolled steel coil, 2.0 mm','12 t','840.00','10,080.00'],['Freight','1','260.00','260.00']],net:'10,340.00',vat:'1,964.60',gross:'12,304.60',foot:'Payable within 30 days net. Please quote the order number on all correspondence.'}),
+ENERGY:()=>inv({sup:'Eule.ON Energie GmbH',addr:'Nachtweg 1, 45131 Essen',no:'EO-7731902',date:'02.12.2026',ref:'Customer no. 220-118-04',lines:[['Electricity, Heidelberg plant, November','184,200 kWh','0.21','38,682.00'],['Grid fee','1','2,140.00','2,140.00']],net:'40,822.00',vat:'7,756.18',gross:'48,578.18',foot:'Monthly energy bill under supply contract 2025-HB-07.'}),
+RENT:()=>inv({sup:'KaDeMäh Immobilien GmbH',addr:'Schafgarbe 9, 69117 Heidelberg',no:'KM-2026-12-031',date:'01.12.2026',ref:'Lease agreement LV-0412',lines:[['Office rent December 2026','1','6,500.00','6,500.00'],['Service charge advance','1','720.00','720.00']],net:'7,220.00',vat:'1,371.80',gross:'8,591.80',foot:'Monthly rent as per lease LV-0412.'}),
+PUMP:()=>inv({sup:'Siemiau Hydraulik GmbH',addr:'Fleetstraße 22, 20457 Hamburg',no:'SH-55021',date:'05.12.2026',ref:'',lines:[['Pump seal kit PS-40','10','45.00','450.00'],['Shipping','1','18.00','18.00']],net:'468.00',vat:'88.92',gross:'556.92',foot:'Thank you for your business. Bestell-Nr. / order ref: <span class="mono">4500018040</span>'}),
+LAWC:()=>inv({sup:'Pelikanio &amp; Partner Rechtsanwälte',addr:'Schnabelweg 40, 10117 Berlin',no:'PP-26-1177',date:'27.11.2026',ref:'Matter: supplier contract review',lines:[['Contract review','14 h','280.00','3,920.00']],net:'3,920.00',vat:'744.80',gross:'4,664.80',coding:['6825 Legal fees','4100 Procurement department']}),
+SPEND:()=>card({kind:'Sorting tray',title:'Five invoices in today\'s pile',html:`<p>For each one, ask a single question: <b>was a purchase order raised?</b></p>`}),
+SPLIT:()=>card({kind:'Side by side',title:'MM and FI invoices',html:`<table><thead><tr><th></th><th>MM</th><th>FI</th></tr></thead><tbody><tr><td>Purchase order?</td><td>Yes</td><td>No</td></tr><tr><td>Goods receipt?</td><td>Often</td><td>Usually not</td></tr><tr><td>Something to compare against?</td><td>Yes</td><td>No</td></tr></tbody></table>`}),
+MATCH1:()=>trio(['Purchase order 4500017732','What we ordered, at what price',[['Steel coil 2.0 mm','12 t','poqty'],['Unit price','820.00','poprice'],['Freight','260.00']]],['Goods receipt 5000093310','What actually arrived',[['Steel coil 2.0 mm','12 t','grqty'],['Received','02.12.2026'],['Booked by','Warehouse']]],['Invoice SG-88213','What the supplier bills',[['Steel coil 2.0 mm','12 t','qty'],['Unit price','840.00','price'],['Freight','260.00','frt']]]),
+MATCH2:()=>trio(['Purchase order 4500018040','What we ordered, at what price',[['Pump seal kit PS-40','10','poqty'],['Unit price','45.00','poprice']]],['Goods receipt 5000093402','What actually arrived',[['Pump seal kit PS-40','6','grqty'],['Note','4 on back order']]],['Invoice SH-55021','What the supplier bills',[['Pump seal kit PS-40','10','qty'],['Unit price','45.00','price']]]),
+SERVICES:()=>memo({kind:'Process note',subj:'Cleaning services',meta:'Heidelbär Materials',from:'Facility management',body:['We raise a purchase order for the monthly office cleaning.','We do not book a goods receipt for it. The manager just confirms the cleaning was done.']}),
+APPROVAL:()=>form('Approval request','Invoice PP-26-1177, no PO',[['Supplier','Pelikanio &amp; Partner'],['Amount','€ 4,664.80'],['Cost centre','4100 Procurement'],['Routed to','Head of Procurement (budget owner)'],['Status','Waiting for approval']],'Nobody approved this spend in advance, because no PO was raised.'),
+DISPUTE:()=>memo({kind:'Email',subj:'I can\'t approve this',meta:'09.12.2026',from:'Head of Procurement',body:['The lawyers billed 14 hours. We agreed 8 hours for this review.','I\'m not approving this invoice as it is.']}),
+NPCLUES:()=>card({kind:'Clue card',title:'An invoice with no PO',html:`<ul><li>First AP <b>captures</b> it and works out who bought it.</li><li>With no PO, AP must <b>code</b> it: which GL account, which cost centre.</li><li>Then it is <b>sent for approval</b> to the budget owner, who <b>checks</b> it.</li><li>Approved invoices get <b>paid</b>, then <b>booked and archived</b>.</li></ul>`}),
+WHYNOT:()=>card({kind:'CFO goal',title:'Fewer non-PO invoices next year',html:`<p>Heidelbär's CFO wants a third fewer non-PO invoices next year. Spend without a PO was never approved upfront and was never compared to anything.</p>`}),
+STP:()=>card({kind:'Definition card',title:'Straight-through processing (STP)',html:`<p>An invoice <b>flows straight through</b> from arrival to the ERP. Nobody stops it, checks it or fixes it on the way.</p><p>STP rate = share of invoices that did exactly that.</p>`}),
+TOUCH:()=>form('Invoice log','Invoice SH-55021',[['08:02','Arrived by email'],['08:02','Read and checked automatically'],['08:05','AP clerk corrected the invoice date (10 seconds)'],['08:06','Handed over to the ERP']],''),
+METRICS:()=>card({kind:'Two numbers',title:'Same week, same invoices',html:`<table><tbody><tr><td>Field accuracy: fields read correctly</td><td class="num"><b>98%</b></td></tr><tr><td>Touchless rate: invoices nobody touched</td><td class="num"><b>71%</b></td></tr></tbody></table><p style="margin-top:8px">Both numbers are true.</p>`}),
+FIELDS:()=>card({kind:'Quick maths',title:'One wrong field stops the invoice',html:`<p>An invoice has <b>20 fields</b>. Each field is right <b>99%</b> of the time.</p><p>0.99 × 0.99 × … (20 times) ≈ <b>0.82</b></p>`}),
+NINETY8:()=>memo({kind:'Sales call',subj:'“We already have 98% automation”',meta:'Prospect',from:'Head of Finance Operations, Kwak Saat SE',body:['Our current provider already gives us 98% automation on invoices.']}),
+ERRS:()=>card({kind:'Exception review',title:'Three invoices the system could not finish',html:`<p>No process finishes every invoice by itself. What matters is what happens to the rest.</p>`}),
+GOAL:()=>memo({kind:'Contract draft',subj:'“95% STP from day one”',meta:'Customer wish',from:'Kaiserpinguin Permanente, Finance',body:['We want 95% straight-through processing from the first day after go-live.']}),
+
+SKIP:()=>memo({kind:'Invoice',subj:'12 office chairs, € 3,480.00',meta:'From Bärsdorf Büromöbel',from:'Accounts Payable inbox',body:['The invoice arrived this morning. AP searched the ERP: there is no purchase requisition and no purchase order for these chairs.','Someone in Sales simply called the supplier and ordered them.']}),
+ROUTED:()=>card({kind:'What went wrong?',title:'A PO number nobody spotted',html:`<p>The Siemiau invoice had its PO number in the footer. It was missed, so the invoice was handled as <b>FI (non-PO)</b>.</p><p>It was coded and sent for approval like a rent bill.</p>`}),
+MIX:()=>card({kind:'Discovery workshop',title:'Kwak Saat SE, invoice mix',html:`<table><tbody><tr><td>Invoices with a PO (MM)</td><td class="num"><b>20%</b></td></tr><tr><td>Invoices without a PO (FI)</td><td class="num"><b>80%</b></td></tr></tbody></table>`}),
+PAPERS:()=>`<div class="trio">${[['Purchase order','Created by Procurement'],['Goods receipt','Created by the warehouse'],['Invoice','Created by the supplier']].map(p=>`<div class="paper"><h4>${p[0]}</h4><div class="q">${p[1]}</div></div>`).join('')}</div>`,
+BACKORDER:()=>trio(['Purchase order 4500018040','What we ordered, at what price',[['Pump seal kit PS-40','10'],['Unit price','45.00']]],['Goods receipt 5000093402','What actually arrived',[['Pump seal kit PS-40','6'],['Note','4 on back order']]],['Invoice SH-55021','What the supplier bills',[['Pump seal kit PS-40','10'],['Unit price','45.00']]]),
+POSKILL:()=>card({kind:'Hypatos skills',title:'Skills in the Invoice Processing Workforce',html:`<p>Each agent in the workforce runs pre-packaged <b>skills</b>. Three of them:</p><ul><li><b>Purchase Order Enrichment</b></li><li><b>Account Coding</b></li><li><b>Payment Term Enrichment</b></li></ul>`}),
+HIST:()=>card({kind:'Past bookings',title:'How Pelikanio &amp; Partner invoices were booked before',html:`<table><thead><tr><th>Date</th><th>Line description</th><th>GL account</th><th>Cost centre</th></tr></thead><tbody><tr><td>08/2026</td><td>Contract review</td><td class="mono">6825</td><td class="mono">4100</td></tr><tr><td>10/2026</td><td>Supplier contract advice</td><td class="mono">6825</td><td class="mono">4100</td></tr><tr><td>11/2026</td><td>Employment law advice</td><td class="mono">6825</td><td class="mono">5200 HR</td></tr></tbody></table>`}),
+CODEQ:()=>card({kind:'New invoice',title:'Pelikanio &amp; Partner: “Supplier contract review, 14 h”',html:`<p>No PO. No GL account or cost centre on the invoice. Someone has to decide both.</p>`}),
+AC:()=>card({kind:'Hypatos skills',title:'Which skill does the coding?',html:`<ul><li><b>Account Coding</b></li><li><b>Purchase Order Enrichment</b></li><li><b>Duplicate Prevention</b></li></ul>`}),
+VID:()=>card({kind:'ERP',title:'Vendor master',html:`<p>The ERP keeps one record per supplier: name, address, VAT ID, bank details and a unique number.</p><table><thead><tr><th>Vendor ID</th><th>Name</th></tr></thead><tbody><tr><td class="mono">100482</td><td>Siemiau Hydraulik GmbH</td></tr><tr><td class="mono">100519</td><td>Salzgiraffe Stahl AG</td></tr></tbody></table>`}),
+VENDOR:()=>`<div class="paper"><div class="hd"><div><span class="tag">Invoice header</span><h3 style="margin-top:6px">Siemiau Hydraulik GmbH</h3><div class="mut">Fleetstraße 22, 20457 Hamburg</div></div><div class="mono" style="text-align:right">VAT ID DE298765431<br>IBAN …1234 56</div></div>
+<span class="tag">Vendor master</span><table style="margin-top:6px"><thead><tr><th>ID</th><th>Name</th><th>City</th><th>VAT ID</th><th>IBAN</th></tr></thead><tbody><tr><td class="mono">100311</td><td>Siemiau Pneumatik GmbH</td><td>Hamburg</td><td class="mono">DE298765432</td><td class="mono">…7788 01</td></tr><tr><td class="mono">100482</td><td>Siemiau Hydraulik GmbH</td><td>Hamburg</td><td class="mono">DE298765431</td><td class="mono">…1234 56</td></tr><tr><td class="mono">100977</td><td>Siemiau Hydraulik Service GmbH</td><td>Bremen</td><td class="mono">DE311234567</td><td class="mono">…4410 22</td></tr></tbody></table></div>`,
+COMPANY:()=>`<div class="paper"><span class="tag">Invoice: bill to</span><p style="margin:6px 0 12px"><b>Heidelbär Materials Austria GmbH</b><br>Bärengasse 5, 1010 Wien, Austria</p><span class="tag">Company codes in the ERP</span><table style="margin-top:6px"><tbody><tr><td class="mono">1000</td><td>Heidelbär Materials AG, Germany</td></tr><tr><td class="mono">2000</td><td>Heidelbär Materials Austria GmbH, Austria</td></tr><tr><td class="mono">3000</td><td>Heidelbär Logistics GmbH, Germany</td></tr></tbody></table></div>`,
+TERMS:()=>form('Invoice','Salzgiraffe Stahl AG, SG-88301',[['Invoice date','01.12.2026'],['Gross amount','€ 12,304.60'],['Payment terms','2% discount if paid within 10 days, otherwise net 30 days']],''),
+TAX:()=>`<div class="paper"><div class="hd"><div><span class="tag">Invoice</span><h3 style="margin-top:6px">Uilenburg Cloud B.V.</h3><div class="mut">Amsterdam, Netherlands</div></div><div class="mono" style="text-align:right">Software subscription<br>Net € 2,400.00<br>VAT 0%</div></div><p class="mut">“VAT reverse charged: the customer accounts for the VAT.”</p>
+<span class="tag">Tax codes in the ERP</span><table style="margin-top:6px"><tbody><tr><td class="mono">V1</td><td>Domestic, 19% VAT</td></tr><tr><td class="mono">V2</td><td>Domestic, 7% VAT</td></tr><tr><td class="mono">RC</td><td>Reverse charge, service from another EU country</td></tr><tr><td class="mono">V0</td><td>VAT-exempt</td></tr></tbody></table></div>`,
+CBI:()=>form('Payment run','Payment to a supplier abroad',[['Supplier','Matterhorn Murmeltier AG, Zürich, Switzerland'],['Amount','€ 48,000.00'],['Payment','Cross-border'],['Central bank indicator','Set']],'Some payments to and from abroad must be reported to the central bank. The flag marks them.'),
+SKILLS:()=>card({kind:'Hypatos skills',title:'Master data skills in the Invoice Processing Workforce',html:`<p>Four skills, four jobs. Match them up.</p>`}),
+IBAN:()=>memo({kind:'Invoice + email',subj:'“Please note our new bank details”',meta:'From an email address that looks like Salzgiraffe',from:'Invoice SG-88350',body:['IBAN on the invoice: DE77 5001 0517 0099 8877 66','IBAN in the vendor master: DE12 2005 0550 0000 4455 01','The email says: “Please pay all open invoices to our new account, urgently.”']}),
+};
+/* ---------- little rewards ---------- */
+const LOOT={squirrel:'<path d="M5 10 Q12 2 19 10Z" fill="#8B5A2B"/><path d="M6 10 Q6 21 12 21 Q18 21 18 10Z" fill="#C98B4F"/><path d="M12 3 V6" stroke="#5C3A1A" stroke-width="2"/>',
+fox:'<rect x="4" y="9" width="16" height="12" rx="2" fill="#E8487A"/><rect x="3" y="6" width="18" height="4" rx="1.5" fill="#F07AA0"/><rect x="11" y="6" width="2.5" height="15" fill="#FFE7A3"/><path d="M12 6 C8 1 5 4 12 6 C19 4 16 1 12 6Z" fill="#FFE7A3"/>',
+bear:'<rect x="5" y="8" width="14" height="13" rx="4" fill="#F2B705"/><rect x="4" y="5" width="16" height="4" rx="2" fill="#8B5A2B"/><path d="M8 13 h8" stroke="#C88A00" stroke-width="2"/>',
+deer:'<path d="M12 2 L14.6 8.6 L21.5 9 L16 13.4 L18 20.2 L12 16.3 L6 20.2 L8 13.4 L2.5 9 L9.4 8.6Z" fill="#FFD166"/>',
+hedgehog:'<circle cx="9" cy="10" r="4" fill="#6B2E86"/><circle cx="15" cy="10" r="4" fill="#7A3A8E"/><circle cx="12" cy="15.5" r="4" fill="#5B2A6E"/><path d="M12 6 Q13 2 17 2" stroke="#2E6B57" stroke-width="2" fill="none"/>',
+owl:'<ellipse cx="12" cy="9" rx="6.5" ry="7.5" fill="#E8487A"/><path d="M12 16.5 L10.5 18.5 H13.5Z" fill="#E8487A"/><path d="M12 18.5 q-2 2 0 4" stroke="#999" fill="none"/>'};
+const lootSvg=(a,on,isNew)=>`<svg viewBox="0 0 24 24" class="${on?'':'off'} ${isNew?'new':''}" aria-hidden="true">${LOOT[a]}</svg>`;
+const WF='Hypatos Invoice Processing Workforce';
+
+/* ---------- chapters ---------- */
+const LEVELS=[
+{a:'squirrel',name:'The old oak',friend:'Squirrel',loot:'acorns',desc:'Squirrel will sing at the party. First, learn who does what in Purchase-to-Pay.',
+invite:'Hoot knocks on the old oak and invites Squirrel to her birthday party. Squirrel is busy sorting her storeroom.',
+intro:'Cake? Yes please, and I\'ll sing for you! But first, help me sort out who does what when a company buys something.',
+join:'Squirrel tucks her last acorn away, clears her throat and sings: “Nuts in the store and the books all square, off to the party, we\'ll soon be there!” Then she hops onto Hoot\'s back.',
+cheer:['Squeak-tastic!','Acorn-perfect!','Nutty and neat!'],tale:['Squirrel stores another acorn.','Squirrel hums a few notes of her party song.','Squirrel\'s tail twitches with excitement.'],
+rule:['<b>Requester</b> (business unit): needs something and raises the purchase requisition.','<b>Procurement</b> (buyer): chooses the supplier and sends the purchase order.','<b>Receiving</b> (warehouse): books the goods receipt when the delivery arrives.','<b>Supplier</b>: delivers and sends the invoice.','<b>AP clerk</b> (Accounts Payable): checks, matches and processes the invoice.','<b>Approver</b> (budget owner): approves the spend.','<b>AP + Treasury</b>: pay the supplier. <b>GL accountant</b>: books and reconciles.','The <b>'+WF+'</b> is a team of AI agents that captures, codes, matches and validates every invoice.'],chs:[
+{t:'choice',doc:'PR',opts:[['a','A requester in a business unit, like a marketing manager'],['b','The supplier'],['c','The AP clerk']],ans:'a',ask:'Who raises a purchase requisition?',hint:'A requisition is an internal request that says “we need this”. Look at “Requested by” on the form.',ex:'The requester in the business unit raises the purchase requisition. Their manager usually approves the budget before anything is bought.'},
+{t:'choice',doc:'PO',opts:[['a','The AP clerk'],['b','Procurement, the buyer'],['c','Treasury']],ans:'b',ask:'Who sends the purchase order to the supplier?',hint:'Look at the “From” and “Buyer” lines on the purchase order.',ex:'Procurement chooses the supplier and sends the purchase order. Once sent, price and quantity are agreed.'},
+{t:'choice',doc:'GR',opts:[['a','The supplier'],['b','The approver'],['c','Receiving, the warehouse team']],ans:'c',ask:'Who books the goods receipt?',hint:'Who is at the gate when the truck arrives?',ex:'Receiving checks the delivery and books the goods receipt. It is the company\'s proof that the goods really arrived.'},
+{t:'choice',doc:'INBOX',opts:[['a','Accounts Payable, the AP clerk'],['b','Procurement'],['c','The requester']],ans:'a',ask:'Who checks and processes incoming invoices?',hint:'Accounts Payable means “money we owe to others”.',ex:'The AP clerk checks each invoice, matches it and gets it ready for payment. This is exactly the work the '+WF+' takes on.'},
+{t:'choice',doc:'DIAG',opts:[['a','At stage 3, the purchase order'],['b','From stage 5, invoice receipt, until handover to the ERP'],['c','At stage 7, the payment']],ans:'b',ask:'Look at the diagram. Where does the '+WF+' step in?',hint:'Look for the pink dashed box in the diagram.',ex:'The '+WF+' steps in when the invoice arrives. Its agents capture, code, match and validate every invoice, then hand it over to the ERP. Payment and booking stay in the ERP.'},
+{t:'choice',doc:'PAY',opts:[['a','AP together with Treasury'],['b','Procurement'],['c','The requester']],ans:'a',ask:'Who pays the supplier?',hint:'Look at “Prepared by” and “Released by” on the payment run.',ex:'AP prepares the payment run and Treasury releases the money. The supplier then gets a remittance advice.'},
+{t:'order',doc:'CLUES',items:p2p,ask:'Put the eight Purchase-to-Pay stages in order.',hint:'Start with the need. The order comes before the delivery, the invoice after it, and booking comes last. The clue card on the left walks you through it.',ex:'Need, supplier, order, delivery, invoice, matching & approval, payment, booking. This is Purchase-to-Pay, or P2P.'},
+{t:'choice',doc:'SKIP',adv:1,opts:[['a','Stage 4 only: the goods receipt'],['b','Stages 1 and 3: the requisition and the purchase order'],['c','Stage 6 only: matching']],ans:'b',ask:'Which P2P stages were skipped for these chairs?',hint:'Read the note: what does AP find missing in the ERP?',ex:'No requisition and no PO means this is now a non-PO invoice. AP must first find out who ordered the chairs, and the invoice itself has to be approved.'}]},
+
+{a:'fox',name:'The birch den',friend:'the Foxes',loot:'presents',desc:'The fox cubs are wrapping a present for Hoot. Sort the invoices into MM and FI.',
+invite:'Hoot lands by the birch den and invites the Foxes to her party. The cubs are busy wrapping something secret.',
+intro:'Hee hee! We\'re wrapping a present for you, Hoot, but our labels got mixed up! Help us sort the invoices into MM and FI, and we\'ll bring it to your party.',
+join:'The foxes tie a big bow on their present and tumble after Hoot, tails high. “No peeking until the party!”',
+cheer:['Sly and right!','Tails up!','Foxy work!'],tale:['The foxes tie another ribbon on the present.','A fox cub giggles and hides the present behind its tail.','The present gets a shiny new bow.'],
+rule:['<b>MM</b> = Materials Management. An MM invoice has a <b>purchase order</b> behind it.','<b>FI</b> = Financial Accounting. An FI invoice has <b>no purchase order</b>.','To decide, look for a PO number: in the header, in the reference field and in the small print.','Typical MM: materials, spare parts, freight and services ordered on a PO. Typical FI: rent, energy, lawyers, subscriptions, card spend.','On MM the hard part is <b>matching</b> (comparing to the PO). On FI the hard part is <b>coding</b> (choosing GL account and cost centre).'],chs:[
+{t:'choice',doc:'SAP',opts:[['a','MM = Materials Management, FI = Financial Accounting'],['b','MM = Manual Matching, FI = Final Invoice'],['c','MM = Main Material, FI = Fixed Income']],ans:'a',ask:'What do MM and FI stand for?',hint:'They are SAP modules. Check the menu on the left.',ex:'MM is Materials Management, where purchase orders live. FI is Financial Accounting, the general ledger. Finance teams use them as shorthand: MM = PO invoice, FI = non-PO invoice.'},
+{t:'choice',doc:'STEEL',opts:[['MM','MM: has a purchase order'],['FI','FI: no purchase order']],ans:'MM',ask:'Is this invoice MM or FI?',hint:'Look under the supplier\'s details, on the right.',ex:'“Your order no. 4500017732” is a PO number. Steel ordered on a PO is an MM invoice.'},
+{t:'choice',doc:'ENERGY',opts:[['MM','MM: has a purchase order'],['FI','FI: no purchase order']],ans:'FI',ask:'Is this invoice MM or FI?',hint:'A customer number or contract number is not a purchase order.',ex:'Energy bills come under a supply contract, not a PO. It is an FI invoice.'},
+{t:'choice',doc:'PUMP',opts:[['MM','MM: has a purchase order'],['FI','FI: no purchase order']],ans:'MM',ask:'Is this invoice MM or FI?',hint:'Read the small print at the bottom.',ex:'The PO number 4500018040 hides in the footer. It is an MM invoice. Always check the whole page.'},
+{t:'sort',doc:'SPEND',buckets:['MM','FI'],items:[['Freight from Fiegel Logistik, PO 4500017990','MM'],['Office rent from KaDeMäh','FI'],['Hotel for a sales trip, paid by company card','FI'],['Seeds from Kwak Saat, ordered on a PO','MM'],['Software subscription under a yearly contract, no PO','FI'],['Spare parts from Siemiau, ordered on a PO','MM']],ask:'Sort each invoice into MM or FI.',hint:'Only one question matters: was a purchase order raised? A contract or a company card is not a PO.',ex:'Anything ordered on a PO is MM, even freight. Rent, card spend and subscriptions under a contract usually come without a PO, so they are FI.'},
+{t:'choice',doc:'SPLIT',opts:[['a','MM: matching. FI: coding'],['b','MM: coding. FI: matching'],['c','Both: scanning']],ans:'a',ask:'What is the hard part for each kind of invoice?',hint:'MM invoices have a PO to compare against. FI invoices have nothing to compare against.',ex:'MM invoices must be matched to the PO. FI invoices have nothing to match, so the hard part is coding: choosing the GL account and cost centre.'},
+{t:'choice',doc:'ROUTED',adv:1,opts:[['a','Nothing, the invoice still gets paid'],['b','Nobody compares it to the order and the delivery, so a wrong price or quantity can slip through'],['c','It gets paid twice']],ans:'b',ask:'What is the risk when a PO invoice is handled as FI?',hint:'What check does an MM invoice get that an FI invoice does not?',ex:'As FI, it skips the matching against the PO and the goods receipt. A price or quantity mistake is no longer caught. That is why spotting the PO number matters so much.'},
+{t:'choice',doc:'MIX',adv:1,opts:[['a','Coding: choosing GL accounts and cost centres'],['b','Matching invoices to purchase orders'],['c','Reading the invoices']],ans:'a',ask:'With 80% FI invoices, where will most of the effort go?',hint:'Which hard part belongs to FI invoices?',ex:'A customer with mostly non-PO invoices needs strong coding. A customer with mostly PO invoices needs strong matching. Always ask for the MM/FI split early.'}]},
+
+{a:'bear',name:'The sleepy pine',friend:'Bramble the Bear',loot:'honey pots',desc:'Hungry Bramble wants cake. First, learn the three-way match.',
+invite:'Hoot whispers into the bears\' den and invites them to her party. Most bears keep snoring, but one opens an eye at the word “cake”.',
+intro:'Mmm… did someone say birthday CAKE? I\'m coming! But first, let\'s check three papers that should agree.',
+join:'Bramble checks the papers one last time, licks a paw and lumbers after Hoot. The other bears roll over and keep snoring.',
+cheer:['Honey-sweet!','Paws up!','Yum, correct!'],tale:['Bramble sniffs the air. The cake is getting closer!','Bramble\'s tummy rumbles happily.','Bramble gives you a sleepy high-paw.'],
+rule:['A <b>three-way match</b> compares three papers: <b>purchase order</b>, <b>goods receipt</b> and <b>invoice</b>.','Purchase order: what we ordered, at what price.','Goods receipt: what actually arrived.','Invoice: what the supplier bills. It is the only paper the supplier wrote.','All three agree: approve for payment. Price or quantity differ: it becomes an <b>exception</b>, cleared with Procurement and the supplier.','<b>Two-way match</b>: PO against invoice only, used when no goods receipt is booked.','In the '+WF+', the <b>Purchase Order Enrichment</b> skill matches invoice lines to PO lines for 2-way or 3-way matching.'],chs:[
+{t:'sort',doc:'PAPERS',buckets:['Purchase order','Goods receipt','Invoice'],items:[['What we ordered, and at what price','Purchase order'],['Proof that the goods arrived','Goods receipt'],['What the supplier bills us','Invoice']],ask:'Match each description to its paper.',hint:'Look at who creates each paper on the left: Procurement orders, the warehouse receives, the supplier bills.',ex:'These three papers are the three-way match. Only the invoice comes from outside the company, so it is checked against the other two.'},
+{t:'pick',doc:'MATCH1',f:['price'],ask:'Click the value on the invoice that does not match.',hint:'The quantities are all 12 t. Compare the unit price on the PO with the one on the invoice.',near:{qty:'12 t matches the PO and the goods receipt.',frt:'Freight is 260.00 on the PO too.',poprice:'That is the PO price. Find the invoice value that is different.',poqty:'That is on the PO. Click a value on the invoice.',grqty:'That is on the goods receipt. Click a value on the invoice.'},ex:'The invoice says 840.00 per tonne, the PO says 820.00. The supplier bills 240.00 too much.'},
+{t:'choice',doc:'MATCH1',opts:[['a','Pay it, the difference is small'],['b','Stop it as an exception and clear it with Procurement and the supplier'],['c','Change the PO to the new price']],ans:'b',ask:'The price is higher than agreed. What happens to the invoice?',hint:'Nothing gets paid until the three papers agree.',ex:'A price difference makes the invoice an exception. AP clears it with Procurement and the supplier, for example by asking for a corrected invoice.'},
+{t:'pick',doc:'MATCH2',f:['qty'],ask:'Click the value on the invoice that does not match.',hint:'The prices agree. How many kits actually arrived, according to the goods receipt?',near:{price:'45.00 matches the PO.',grqty:'That is the goods receipt. Click the invoice value that is different.',poqty:'10 were ordered, so the PO is fine.',poprice:'That is on the PO. Click a value on the invoice.'},ex:'The invoice bills 10 kits, but only 6 arrived. 4 are still on back order.'},
+{t:'choice',doc:'SERVICES',opts:[['a','A three-way match'],['b','A two-way match: PO against invoice'],['c','No match at all']],ans:'b',ask:'There is a PO but no goods receipt. Which match is used?',hint:'Count the papers you still have: PO and invoice.',ex:'With only a PO and an invoice, it is a two-way match. That is a normal choice for services, not a mistake.'},
+{t:'choice',doc:'BACKORDER',adv:1,opts:[['a','Pay all 10 now, the rest will come'],['b','Pay only for what arrived: ask for an invoice for 6, and bill the other 4 once they are received'],['c','Reject the supplier']],ans:'b',ask:'6 of 10 kits arrived. What is the clean way to settle this invoice?',hint:'You only pay for what you have received.',ex:'The company pays for the 6 kits received, usually after a corrected invoice or a credit note. The other 4 are invoiced and matched once their goods receipt is booked.'},
+{t:'choice',doc:'POSKILL',adv:1,opts:[['a','Account Coding'],['b','Purchase Order Enrichment'],['c','Payment Term Enrichment']],ans:'b',ask:'Which skill in the '+WF+' matches invoice lines to PO lines?',hint:'The skill is named after the paper it matches against.',ex:'Purchase Order Enrichment matches invoice line items to PO lines, so the workforce can run a 2-way or 3-way match.'}]},
+
+{a:'deer',name:'The moonlit meadow',friend:'the Deer',loot:'stars',desc:'The deer dance in the moonshine. Learn how invoices without a PO are coded and approved.',
+invite:'Hoot glides over the meadow and invites the Deer to her party. They are busy practising a new dance in the moonshine.',
+intro:'Step, turn, step… We\'d love to dance at your party! First, learn what happens to an invoice that has no purchase order.',
+join:'The deer finish with a graceful bow and trot along, hooves twinkling with dew.',
+cheer:['Graceful!','Right on the beat!','Lovely step!'],tale:['The deer twirl in the moonlight.','A young deer leaps for joy.','The meadow sparkles with dew.'],
+rule:['A <b>non-PO invoice</b> (FI) has no purchase order and usually no goods receipt. There is nothing to match.','So AP must <b>code</b> it. <b>GL account</b> = the type of expense. <b>Cost centre</b> = the department that owns the budget.','<b>GL account</b> comes from what was bought: the line description, the supplier, and how similar invoices were booked before.','<b>Cost centre</b> comes from who ordered it or owns the budget, often the same as past bookings for this supplier.','The invoice is sent to the <b>budget owner</b> to approve.','Steps: capture → code → send for approval → budget owner approves → pay → book.','Companies want fewer non-PO invoices: <b>more fraud risk</b>, <b>slower processing</b>, <b>budget surprises</b>.','In the '+WF+', the <b>Account Coding</b> skill proposes GL account and cost centre from context, accounting policies and past transactions.'],chs:[
+{t:'choice',doc:'RENT',opts:[['a','The supplier\'s name'],['b','A purchase order'],['c','The amount']],ans:'b',ask:'What is missing on a non-PO invoice?',hint:'The name says it!',ex:'Non-PO means no purchase order. Nothing in the system says what the invoice is for.'},
+{t:'sort',doc:'LAWC',buckets:['Type of expense','Budget department'],items:[['GL account 6825 Legal fees','Type of expense'],['Cost centre 4100 Procurement','Budget department']],ask:'Look at the coding stamp. What does each one tell you?',hint:'“Legal fees” is a kind of cost. “Procurement” is a team.',ex:'The GL account classifies the expense. The cost centre says which department\'s budget pays.'},
+{t:'choice',doc:'HIST',opts:[['a','The supplier writes the GL account on the invoice'],['b','From the line description and how similar invoices from this supplier were booked before'],['c','Every invoice goes to the same default account']],ans:'b',ask:'With no PO, how is the GL account usually decided?',hint:'Look at the past bookings on the left. What do the contract reviews have in common?',ex:'AP reads what was bought (the line description) and looks at history: contract reviews from this law firm always went to 6825 Legal fees. That is how the GL account is found.'},
+{t:'choice',doc:'HIST',opts:[['a','From the cheapest department'],['b','From the supplier\'s address'],['c','From who ordered it or owns the budget, checked against past bookings']],ans:'c',ask:'And how is the cost centre usually decided?',hint:'Compare the contract reviews with the employment law advice in the history.',ex:'Contract work was ordered by Procurement (4100), employment law advice by HR (5200). Same supplier, different cost centres, because different departments ordered it.'},
+{t:'choice',doc:'APPROVAL',opts:[['a','The budget owner'],['b','The supplier'],['c','The AP clerk']],ans:'a',ask:'Who approves a non-PO invoice?',hint:'Look at “Routed to” on the approval request.',ex:'Nobody approved this spend in advance, so the invoice itself goes to the budget owner, who confirms it is right.'},
+{t:'order',doc:'NPCLUES',items:nonpo,ask:'Put the steps for a non-PO invoice in order.',hint:'Read the clue card on the left from top to bottom. Coding comes before approval, because the budget owner needs to see the cost centre.',ex:'Capture, code, send for approval, approve, pay, book.'},
+{t:'multi',doc:'WHYNOT',adv:1,opts:[['fraud','More risk of fraud'],['slow','Slower processing'],['budget','Budget surprises'],['vat','No VAT can be reclaimed'],['pay','They cannot legally be paid']],ans:['fraud','slow','budget'],ask:'Why do companies want fewer non-PO invoices? Pick all that apply.',hint:'Three are true. The two about VAT and legality are myths. The deer\'s notes list the real reasons.',ex:'Spend without a PO skips approval upfront: more room for fraud, more chasing, and costs the budget owner did not expect.'},
+{t:'choice',doc:'AC',adv:1,opts:[['a','Purchase Order Enrichment'],['b','Duplicate Prevention'],['c','Account Coding']],ans:'c',ask:'Which skill in the '+WF+' proposes the GL account and cost centre?',hint:'The skill does the “coding”.',ex:'Account Coding proposes the GL account, cost centre and other accounting dimensions, based on context, accounting policies and past transactions, just like an experienced AP clerk would.'}]},
+
+{a:'hedgehog',name:'The bramble hedge',friend:'Hazel the Hedgehog',loot:'blackberries',desc:'Foodie Hazel is making a birthday hat for Hoot. Help her check the forest\'s master data.',
+invite:'Hoot hops down by the bramble hedge and invites Hazel to her party. Hazel is busy, with a blackberry in one paw and glue in the other.',
+intro:'Munch, munch… Cake? Count me in! I\'m making you a birthday hat, Hoot. But first, help me tidy my forest address book. Every name, home and bank account must be just right.',
+join:'Hazel pops the last blackberry on top of the birthday hat. It\'s perfect! She tucks it under her arm, slips a snack into her pocket and scurries after Hoot.',
+cheer:['Prickly perfect!','Berry good!','Snack-tastic!'],tale:['Hazel glues another berry onto the birthday hat.','Hazel munches a blackberry happily.','The birthday hat is looking fancier!'],
+rule:['<b>Master data</b> = the ERP\'s reference records. Every invoice is checked against them.','<b>Vendor ID</b>: the supplier\'s unique number in the vendor master. Match by VAT ID, address and bank details, not by name alone.','<b>Company code</b>: the legal entity in the group that receives the invoice. Look at “Bill to”.','<b>Payment terms</b>: when to pay, and any early-payment discount. “2% in 10 days, net 30” = 2% off if paid within 10 days, otherwise the full amount within 30.','<b>Tax code</b>: tells the ERP how to book the VAT, for example 19% domestic, or reverse charge for a service from another EU country.','<b>Central bank indicator</b>: a flag on payments that must be reported to the central bank, for example certain cross-border payments.','A new bank account on an invoice is a red flag. Confirm it with the supplier through a contact you already know.','Skills in the '+WF+': <b>Supplier Master Enrichment</b>, <b>Company Master Enrichment</b>, <b>Payment Term Enrichment</b>, <b>VAT Tax Coding</b>, <b>Central Bank Indicator Enrichment</b>.'],chs:[
+{t:'choice',doc:'VID',opts:[['a','The invoice number'],['b','The supplier\'s unique number in the vendor master'],['c','The purchase order number']],ans:'b',ask:'What is a vendor ID?',hint:'Look at the first column of the vendor master.',ex:'Every supplier has one record in the vendor master, with a unique vendor ID. Each invoice must be linked to the right one before it can be paid.'},
+{t:'choice',doc:'COMPANY',opts:[['a','1000'],['b','2000'],['c','3000']],ans:'b',ask:'Which company code receives this invoice?',hint:'Read the “Bill to” name and country, then find it in the list.',ex:'The invoice is billed to the Austrian company, so it belongs to company code 2000. A company code is one legal entity in the group.'},
+{t:'choice',doc:'VENDOR',opts:[['a','100311'],['b','100482'],['c','100977']],ans:'b',ask:'Which vendor ID matches this invoice?',hint:'The names look alike. Compare the VAT ID and the IBAN on the invoice with each record.',ex:'100482 has the same VAT ID and IBAN. Names alone can fool you: there are three “Siemiau” companies.'},
+{t:'choice',doc:'TERMS',opts:[['a','By 11.12.2026'],['b','By 31.12.2026'],['c','On 01.12.2026, the invoice date']],ans:'a',ask:'By when must it be paid to get the 2% discount?',hint:'Add 10 days to the invoice date.',ex:'01.12. plus 10 days is 11.12.2026. Paid by then, Heidelbär saves 2% (about € 246). Otherwise the full amount is due by 31.12.2026.'},
+{t:'choice',doc:'TAX',opts:[['a','V1'],['b','V0'],['c','RC']],ans:'c',ask:'Which tax code fits this invoice?',hint:'A service from another EU country, 0% VAT, and the note says the customer accounts for the VAT.',ex:'For a B2B service from another EU country, the supplier charges no VAT and the customer accounts for it: reverse charge, tax code RC.'},
+{t:'choice',doc:'CBI',opts:[['a','It shows the interest rate of the supplier\'s bank'],['b','It marks payments that must be reported to the central bank, like certain cross-border payments'],['c','It says which bank pays the invoice']],ans:'b',ask:'What is the central bank indicator for?',hint:'Read the small line under the payment run.',ex:'Some payments to and from abroad must be reported to the central bank. The central bank indicator flags them, so reporting is not forgotten.'},
+{t:'sort',doc:'SKILLS',adv:1,buckets:['Supplier Master Enrichment','Company Master Enrichment','Payment Term Enrichment','VAT Tax Coding'],items:[['Finds the vendor ID and bank details','Supplier Master Enrichment'],['Assigns the right legal entity (company code)','Company Master Enrichment'],['Applies payment terms and discounts','Payment Term Enrichment'],['Proposes the VAT tax code','VAT Tax Coding']],ask:'Match each job to the right skill in the '+WF+'.',hint:'Each skill is named after the master data it works on.',ex:'Each agent in the workforce runs pre-packaged skills. Together they enrich every invoice with the master data the ERP needs.'},
+{t:'choice',doc:'IBAN',adv:1,opts:[['a','Pay to the new IBAN, it is on the invoice'],['b','Hold the payment and confirm the change with the supplier through a contact you already know'],['c','Update the vendor master from the invoice right away']],ans:'b',ask:'What do you do?',hint:'“Urgent” plus new bank details is a classic fraud pattern.',ex:'Never change bank details from an invoice or email alone. Call the supplier on a number you already have. Only then is the vendor master updated, by the master data team.'}]},
+
+{a:'owl',name:'The birthday glade',friend:'everyone',loot:'balloons',desc:'Lanterns glow and the cake waits. Learn how to measure if invoice processing is a success.',
+invite:'Hoot and all her friends arrive at the glade. The lanterns are lit, the present is wrapped, the hat is ready and the cake is waiting.',
+intro:'We made it! Before we cut the cake, let\'s learn how to tell if invoice processing really works well.',
+join:'Hazel puts the birthday hat on Hoot. Hoot opens the foxes\' present, takes a deep breath and blows out the candles. Squirrel sings, Bramble gets the very first slice, and the deer dance until the sky turns pink. Happy birthday, Hoot!',
+cheer:['Confetti!','Party-perfect!','Hip hip hooray!'],tale:['Another lantern lights up.','The candles on the cake flicker brighter.','Everyone cheers for Hoot!'],
+rule:['<b>STP</b> (straight-through processing): an invoice goes from arrival to the ERP with no human touch.','Any human fix, even 10 seconds, means the invoice was <b>not</b> touchless.','<b>Field accuracy</b> (fields read right) and <b>touchless rate</b> (invoices nobody touched) are different numbers.','One wrong field stops an invoice: 20 fields at 99% gives only about 82% clean invoices.','When someone says “98% automation”, ask what exactly it measures.','Exceptions: <b>bad</b> = paid wrong without anyone noticing. <b>Could be improved</b> = stopped safely, but with no reason. <b>Good</b> = stopped with a reason and an instruction.','High STP is reached <b>over time</b>, not on day one.'],chs:[
+{t:'choice',doc:'STP',opts:[['a','An invoice processed end to end with no human touch'],['b','An invoice paid on the same day'],['c','An invoice scanned in one go']],ans:'a',ask:'What does straight-through processing (STP) mean?',hint:'Read the definition card on the left.',ex:'STP means the invoice flowed through without anyone stopping, checking or fixing it.'},
+{t:'choice',doc:'TOUCH',opts:[['a','Yes, the fix was quick'],['b','No, a person had to fix something'],['c','Yes, dates do not count']],ans:'b',ask:'Was this invoice touchless?',hint:'Look at the 08:05 line in the log.',ex:'Any human fix, even a 10-second one, means it was not touchless.'},
+{t:'sort',doc:'ERRS',buckets:['Bad','Could be improved','Good'],items:[['Paid with a wrong amount. Nobody noticed until an audit.','Bad'],['Stopped for review, but no reason given','Could be improved'],['Stopped with an error code and a clear instruction','Good']],ask:'How well was each invoice handled?',hint:'Best is when a person can fix it in seconds. Worst is when nobody even knows it is wrong. The middle one is safe, but slow.',ex:'Paid wrong is bad: the mistake hides until an audit. Stopped with no reason is safe, because a person reviews it before payment, but they must start from scratch, so it could be improved. Stopped with a clear reason is good: quick to fix and easy to count.'},
+{t:'choice',doc:'METRICS',opts:[['a','Yes, they are the same'],['b','No, they measure different things'],['c','Only for MM invoices']],ans:'b',ask:'Is 98% field accuracy the same as 98% of invoices touchless?',hint:'One counts fields, the other counts whole invoices.',ex:'Field accuracy counts single fields. Touchless rate counts whole invoices. Always agree which one a target means.'},
+{t:'choice',doc:'NINETY8',adv:1,opts:[['a','“What exactly does the 98% measure?”'],['b','“Can we beat that?”'],['c','Nothing, accept it']],ans:'a',ask:'What should you ask first?',hint:'Often the 98% is just the accuracy of reading the invoice, not the whole process.',ex:'Ask which invoices, which steps, and whether a person still checks the output. The number is often true, but it measures something narrower.'},
+{t:'choice',doc:'FIELDS',adv:1,opts:[['a','About 99%'],['b','About 82%'],['c','About 50%']],ans:'b',ask:'About how many invoices come out with no wrong field?',hint:'The answer is on the card: 0.99 multiplied 20 times.',ex:'0.99 to the power of 20 is about 0.82. Even at 99% per field, only about 82% of invoices are perfect.'},
+{t:'choice',doc:'GOAL',adv:1,opts:[['a','Promise 95% from day one'],['b','Agree a path: a starting value at go-live that grows over time'],['c','Say STP cannot be measured']],ans:'b',ask:'What is the realistic answer?',hint:'In the first months the agents are still learning the customer\'s invoices, guided by people.',ex:'Agree where the number should be at go-live, when to measure again, and what improves it in between.'}]}
+];
+/* ---------- state ---------- */
+const KEY='hoot-birthday-v2';
+let P={done:[],best:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&Array.isArray(r.done))P=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let S=null;
+const total=()=>Object.values(P.best).reduce((a,b)=>a+b,0);
+const cleared=()=>{let n=0;while(P.done.includes(n))n++;return n};
+const friends=n=>[0,1,3,4,6,7][Math.min(n,5)];
+const show=id=>{for(const s of ['intro','play','end'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)};
+const chips=()=>{$('#sc').textContent=S?S.score:total();$('#fr').textContent=friends(cleared());$('#stn').textContent=S?`Chapter ${S.lvl+1} of ${LEVELS.length}`:'Story map'};
+$('.book .small').textContent=`Six chapters, ${LEVELS.reduce((a,l)=>a+l.chs.length,0)} questions on purchase-to-pay, MM and FI invoices, matching, non-PO coding, master data and measuring success. Each chapter starts easy and ends with a bonus challenge. About 5 minutes per chapter. Hints are always there. Every company on the invoices is a playful animal twist, not a real customer, and all amounts are made up.`;
+
+function renderMap(){
+  const next=LEVELS.findIndex((_,i)=>!P.done.includes(i));
+  $('#stops').innerHTML=LEVELS.map((L,i)=>{const d=P.done.includes(i),open=d||next<0||i<=next;
+    return `<button class="leaf ${d?'done':''} ${i===next?'next':''}" data-l="${i}" ${open?'':'disabled'}><span class="ic">${icon(L.a)}</span><span class="n">Chapter ${i+1}</span><span class="t">${L.name}</span><span class="d">${L.desc}</span><span class="s">${d?`${L.a==='owl'?'Party done':L.friend+' joined'} · ${P.best[i]||0} pts`:open?`${L.chs.length} questions`:'Still asleep'}</span></button>`}).join('');
+  $('#go').textContent=next<0?'Read the story again':P.done.length?`Fly on: ${LEVELS[next].name}`:'Let\'s fly!';
+  const c=cleared();drawSky($('#skyIntro'),Math.min(c,5),c,{party:c>=6});chips();
+}
+function startLevel(i){S={lvl:i,ch:0,score:0,got:0};show('play');drawSky($('#skyPlay'),i,i,{from:Math.max(0,i-1)});renderCh();}
+const lootRow=(L,fresh)=>`<div class="loot">${L.chs.map((_,k)=>lootSvg(L.a,k<S.got,fresh&&k===S.got-1)).join('')}<span>&nbsp;${S.got} of ${L.chs.length} ${L.loot}</span></div>`;
+
+function renderCh(){
+  const L=LEVELS[S.lvl],c=L.chs[S.ch];
+  S.tries=0;S.hinted=false;S.solved=false;S.seq=[];S.sort={};
+  $('#doc').innerHTML=DOCS[c.doc]();
+  let body='';
+  if(c.t==='choice')body=`<div class="opts">${c.opts.map(o=>`<button class="opt" data-o="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+  if(c.t==='multi')body=`<div class="opts">${c.opts.map(o=>`<button class="opt" data-m="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('')}</div><div class="row"><button class="btn" id="chk">Check</button></div>`;
+  if(c.t==='pick')body=`<p class="small">Click directly on the papers on the left.</p>`;
+  if(c.t==='order'){const sh=c.items.map((x,i)=>[x,i]).sort(()=>Math.random()-.5);body=`<p class="small">Click the steps in the right order. A wrong pick just shakes, so you can try again.</p><div class="seq" id="seq" aria-live="polite"></div><div class="opts">${sh.map(([x,i])=>`<button class="opt" data-q="${i}">${x}</button>`).join('')}</div>`}
+  if(c.t==='sort')body=`<p class="small">Each right pick gets a check mark straight away.</p>`+c.items.map((it,k)=>`<div class="sortrow" data-r="${k}"><span>${it[0]}</span><div class="bk">${c.buckets.map(b=>`<button data-k="${k}" data-b="${esc(b)}">${b}</button>`).join('')}</div></div>`).join('');
+  $('#task').innerHTML=`<div class="meta">Chapter ${S.lvl+1}: ${L.name} · question ${S.ch+1} of ${L.chs.length}${c.adv?' · <span style="color:var(--party)">Bonus challenge</span>':''}</div>${lootRow(L)}${S.ch===0?`<p class="invite">${L.invite}</p>`:''}
+  <div class="who">${icon(L.a)}<div class="bubble" id="say">${S.ch===0?L.intro:['Next one!','Ooh, here\'s another.','You\'re doing great.','Keep going!'][S.ch%4]}</div></div>
+  <details class="rule" open><summary>${L.friend==='everyone'?'Party notes':L.friend.replace(/^the /,'The ')+'\'s notes'}: read me first</summary><ul>${L.rule.map(r=>`<li>${r}</li>`).join('')}</ul></details>
+  <h2 class="ask">${c.ask}</h2>${body}
+  <div class="row"><button class="btn ghost" id="hint">Show a hint</button></div><div id="hintbox"></div><div id="fb" aria-live="polite"></div>`;
+  $('#doc').classList.toggle('picking',c.t==='pick');chips();
+}
+const showHint=()=>{const c=LEVELS[S.lvl].chs[S.ch];$('#hintbox').innerHTML=`<div class="hintbox"><b>Hint:</b> ${c.hint}</div>`};
+const lockAll=()=>document.querySelectorAll('#task .opt,#task .bk button,#chk,#hint').forEach(b=>b.disabled=true);
+const nextLabel=()=>S.ch+1<LEVELS[S.lvl].chs.length?'Next question':LEVELS[S.lvl].a==='owl'?'Cut the cake!':'Invite '+LEVELS[S.lvl].friend;
+function sparks(el){for(let i=0;i<16;i++){const s=document.createElement('i');s.className='spark';s.style.left='40px';s.style.top='30px';s.style.background=['#E8487A','#FFD166','#5ED69A','#8FD3FF'][i%4];s.style.setProperty('--dx',(Math.cos(i/16*6.28)*(60+i*4))+'px');s.style.setProperty('--dy',(Math.sin(i/16*6.28)*(40+i*3))+'px');el.appendChild(s)}}
+function win(){
+  const L=LEVELS[S.lvl],c=L.chs[S.ch];S.solved=true;
+  const pts=Math.max(10,[100,60,30][Math.min(S.tries,2)]-(S.hinted?20:0))*(S.tries>=3?0:1);
+  S.score+=pts;S.got++;
+  $('#fb').innerHTML=`<div class="win" id="winbox">${icon(L.a).replace('<svg','<svg class="ani"')}<div><h3>${L.cheer[S.ch%3]}</h3><p class="st">${L.tale[S.ch%3]}</p><p>${c.ex}</p><div style="margin-top:8px">${lootRow(L,true)}</div></div></div><div class="row" style="margin-top:10px"><button class="btn" id="nx">${nextLabel()}</button></div>`;
+  sparks($('#winbox'));$('#say').textContent=L.cheer[(S.ch+1)%3];$('#hintbox').innerHTML='';
+  $('#doc').classList.remove('picking');lockAll();chips();$('#nx').focus({preventScroll:true});$('#fb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function miss(msg){
+  const c=LEVELS[S.lvl].chs[S.ch];S.tries++;
+  if(S.tries>=3&&['choice','pick','multi'].includes(c.t)){S.solved=true;
+    $('#fb').innerHTML=`<div class="fb no"><b>Here's the answer, now you know it!</b>${reveal(c)} ${c.ex}</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">${nextLabel()}</button></div>`;
+    $('#doc').classList.remove('picking');lockAll();return}
+  showHint();$('#fb').innerHTML=`<div class="fb no"><b>Not quite, have another go.</b>${msg||'Check the hint above.'}</div>`;$('#say').textContent='Hmm, have another look…';
+}
+function reveal(c){
+  if(c.t==='choice')return 'Answer: '+c.opts.find(o=>o[0]===c.ans)[1]+'.';
+  if(c.t==='multi')return 'Answer: '+c.opts.filter(o=>c.ans.includes(o[0])).map(o=>o[1]).join('; ')+'.';
+  if(c.t==='pick'){document.querySelectorAll(c.f.map(f=>`#doc [data-f="${f}"]`).join(',')).forEach(e=>e.classList.add('hit'));return 'The answer is highlighted on the papers.'}
+  return '';
+}
+function finishLevel(){
+  const i=S.lvl,L=LEVELS[i],max=L.chs.length*100;
+  if(!P.done.includes(i))P.done.push(i);P.best[i]=Math.max(P.best[i]||0,S.score);save();
+  const c=cleared(),party=c>=6,tot=total(),allmax=LEVELS.reduce((a,l)=>a+l.chs.length*100,0);
+  const TITLES=[[97,'Guardian of the Golden Ledger'],[94,'Grand Owl of Accounts Payable'],[91,'Keeper of the Three-Way Match'],[88,'Moonlight Master of the Ledger'],[85,'Whisperwood\'s Wise Owl of AP'],[78,'Silver Feather of Finance'],[72,'Night-Shift Ledger Star'],[65,'Hoot\'s Trusted Invoice Ranger'],[45,'Rising Star of Whisperwood'],[25,'Brave Little Owlet'],[0,'Fledgling of the Forest Ledger']];
+  const pct=tot/allmax*100,rank=TITLES.find(x=>pct>=x[0])[1];
+  const nxt=LEVELS.findIndex((_,k)=>!P.done.includes(k));
+  drawSky($('#skyEnd'),Math.min(i+1,5),Math.min(c,5),{party:party&&L.a==='owl',from:i});
+  const who=L.friend[0].toUpperCase()+L.friend.slice(1);
+  $('#endbox').innerHTML=`<h2>${L.a==='owl'?'Happy birthday, Hoot!':`${who} ${['fox','deer'].includes(L.a)?'join':'joins'} the party!`}</h2>
+  <p class="story">${L.join}</p><div class="loot" style="justify-content:center">${L.chs.map((_,k)=>lootSvg(L.a,k<S.got)).join('')}</div><div class="big">${S.score} points</div>
+  <p class="story">${party&&L.a==='owl'?`All six chapters done: ${tot} of ${allmax} points. Your title: <b>${rank}</b>.`:nxt>=0?`Friends so far: ${friends(c)} of 6. Next tree: <b>${LEVELS[nxt].name}</b>.`:`Total: ${tot} points.`}</p>
+  <div class="row" style="justify-content:center">${nxt>=0?`<button class="btn" data-l="${nxt}">Fly to the next tree</button>`:''}<button class="btn ghost" data-l="${i}">Play this chapter again</button><button class="btn ghost" id="tomap">Story map</button></div>`;
+  S=null;show('end');chips();
+  if(party&&L.a==='owl')finale(tot,allmax,rank);
+}
+function finale(tot,allmax,rank){
+  const cols=['#E8487A','#FFD166','#5ED69A','#8FD3FF','#B79CFF','#FF9F6B'];let rain='';
+  for(let i=0;i<170;i++){const w=4+rnd(i)*8,round=i%3===0;rain+=`<i style="left:${(rnd(i+11)*100).toFixed(1)}%;width:${w.toFixed(1)}px;height:${(round?w:w*2.2).toFixed(1)}px;border-radius:${round?'50%':'2px'};background:${cols[i%6]};--r:${Math.round(rnd(i+5)*720-360)}deg;animation-duration:${(3.5+rnd(i+2)*4).toFixed(1)}s;animation-delay:-${(rnd(i+9)*6).toFixed(1)}s"></i>`}
+  const slice=`<svg class="slice" viewBox="0 0 150 120" aria-hidden="true"><ellipse cx="75" cy="104" rx="66" ry="10" fill="#E4DDF2"/><path d="M18 98 L132 98 L132 46 L18 74Z" fill="#F6D7A7"/><path d="M18 86 L132 78" stroke="#E8487A" stroke-width="5"/><path d="M18 74 L132 46 L132 58 L18 80Z" fill="#FBE2EC"/><path d="M14 72 L136 42 L132 54 Q120 60 110 52 Q100 62 88 56 Q76 66 64 60 Q52 70 40 64 Q28 74 18 74Z" fill="#FFF7FB"/><rect x="98" y="18" width="5" height="30" rx="2" fill="#8FD3FF"/><ellipse class="flick" cx="100.5" cy="13" rx="3.5" ry="6" fill="#FFD166"/><circle cx="118" cy="42" r="7" fill="#C8233A"/></svg>`;
+  const d=document.createElement('div');d.className='fin';d.setAttribute('role','dialog');d.setAttribute('aria-label','Birthday celebration');
+  d.innerHTML=`<div class="rain" aria-hidden="true">${rain}</div><div class="card">${slice}<h2>Happy birthday, Hoot!</h2><p>You brought all seven friends to the party. Here is your slice of birthday cake!</p><div class="big">${tot} points</div><p>of ${allmax} possible · Your title: <b>${rank}</b></p><div class="row" style="justify-content:center"><button class="btn" id="finok">Thank you, Hoot!</button></div></div>`;
+  document.body.appendChild(d);$('#finok').focus();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-f]');if(!t)return;
+  if(t.matches('[data-l]')){startLevel(+t.dataset.l);return}
+  if(t.id==='finok'){t.closest('.fin').remove();return}
+  if(t.id==='home'||t.id==='tomap'){S=null;renderMap();show('intro');return}
+  if(t.id==='go'){const n=LEVELS.findIndex((_,i)=>!P.done.includes(i));startLevel(n<0?0:n);return}
+  if(t.id==='reset'){P={done:[],best:{}};save();renderMap();return}
+  if(!S)return;
+  const c=LEVELS[S.lvl].chs[S.ch];
+  if(t.id==='nx'){if(S.ch+1<LEVELS[S.lvl].chs.length){S.ch++;renderCh();$('#play').scrollIntoView({block:'start'})}else finishLevel();return}
+  if(S.solved)return;
+  if(t.id==='hint'){S.hinted=true;showHint();return}
+  if(t.dataset.o){if(t.dataset.o===c.ans){t.classList.add('ok');win()}else{t.classList.add('no');t.disabled=true;miss()}return}
+  if(t.dataset.m){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);t.classList.toggle('on',on);return}
+  if(t.dataset.q!==undefined&&c.t==='order'){const q=+t.dataset.q;
+    if(q===S.seq.length){S.seq.push(q);t.disabled=true;t.classList.add('done');$('#seq').innerHTML=S.seq.map((q,k)=>`<span>✓ ${k+1}. ${c.items[q]}</span>`).join('');$('#fb').innerHTML='';if(S.seq.length===c.items.length)win()}
+    else{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');S.tries++;showHint();$('#fb').innerHTML=`<div class="fb no"><b>Not that one yet.</b>${S.seq.length?`What comes after “${c.items[S.seq.length-1]}”?`:'What comes first of all?'}</div>`;
+      if(S.tries>=3){const r=document.querySelector(`[data-q="${S.seq.length}"]`);r&&r.classList.add('on')}}
+    return}
+  if(t.dataset.k!==undefined){const k=+t.dataset.k,row=t.closest('.sortrow');if(row.classList.contains('ok'))return;
+    if(c.items[k][1]===t.dataset.b){S.sort[k]=1;row.classList.remove('no');row.classList.add('ok');t.classList.add('on');row.querySelectorAll('button').forEach(b=>b.disabled=true);row.querySelector('.bk').insertAdjacentHTML('beforeend','<span class="mark">✓ Correct</span>');$('#fb').innerHTML='';
+      if(Object.keys(S.sort).length===c.items.length)win()}
+    else{row.classList.add('no');row.classList.remove('shake');void row.offsetWidth;row.classList.add('shake');S.tries++;showHint();$('#fb').innerHTML=`<div class="fb no"><b>Not that one.</b>Try another option for this line.</div>`}
+    return}
+  if(t.dataset.f!==undefined&&c.t==='pick'){if(c.f.includes(t.dataset.f)){t.classList.add('hit');win()}else{t.classList.add('miss');setTimeout(()=>t.classList.remove('miss'),900);miss((c.near&&c.near[t.dataset.f])||'')}return}
+  if(t.id==='chk'&&c.t==='multi'){const sel=[...document.querySelectorAll('[data-m][aria-pressed="true"]')].map(b=>b.dataset.m);const ok=sel.length===c.ans.length&&sel.every(s=>c.ans.includes(s));
+    if(ok){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('ok',c.ans.includes(b.dataset.m)));win()}
+    else miss(`You picked ${sel.filter(s=>c.ans.includes(s)).length} of ${c.ans.length} right ones${sel.some(s=>!c.ans.includes(s))?', plus at least one that does not belong':''}.`);return}
+});
+renderMap();show('intro');
+}
+</script>
+</body>
+</html>
