@@ -516,7 +516,7 @@ function renderCh(){
   if(c.t==='sort')body=`<p class="small">Each right pick gets a check mark straight away.</p>`+c.items.map((it,k)=>`<div class="sortrow${c.buckets.some(b=>b.length>12)?' wide':''}" data-r="${k}"><span>${it[0]}</span><div class="bk">${c.buckets.map(b=>`<button data-k="${k}" data-b="${esc(b)}">${b}</button>`).join('')}</div></div>`).join('');
   $('#task').innerHTML=`<div class="meta">Chapter ${S.lvl+1}: ${L.name} · question ${S.ch+1} of ${L.chs.length}${c.adv?' · <span style="color:var(--party)">Bonus challenge</span>':''}</div>${lootRow(L)}${S.ch===0?`<p class="invite">${L.invite}</p>`:''}
   <div class="who">${icon(L.a)}<div class="bubble" id="say">${S.ch===0?L.intro:['Next one!','Ooh, here\'s another.','You\'re doing great.','Keep going!'][S.ch%4]}</div></div>
-  <details class="rule" open><summary>${L.friend==='everyone'?'Party notes':L.friend.replace(/^the /,'The ')+'\'s notes'}: read me first</summary><ul>${L.rule.map(r=>`<li>${r}</li>`).join('')}</ul></details>
+  <details class="rule"${S.ch===0?' open':''}><summary>${L.friend==='everyone'?'Party notes':L.friend.replace(/^the /,'The ')+'\'s notes'}: read me first</summary><ul>${L.rule.map(r=>`<li>${r}</li>`).join('')}</ul></details>
   <h2 class="ask">${c.ask}</h2>${body}
   <div class="row"><button class="btn ghost" id="hint">Show a hint</button></div><div id="hintbox"></div><div id="fb" aria-live="polite"></div>`;
   $('#doc').classList.toggle('picking',c.t==='pick');chips();
