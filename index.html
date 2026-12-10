@@ -44,6 +44,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(14px,3vw)
 </style>
 <header class="top">
   <button class="brand" id="home" aria-label="Back to the story map"><svg id="logo" viewBox="-30 -92 60 96" aria-hidden="true"></svg>Hoot's Birthday Night</button>
+  <div class="pals" id="pals" aria-label="Friends who joined the party"></div>
   <div class="chips"><span class="chip">Score <b id="sc">0</b></span><span class="chip">Friends <b id="fr">0</b>/7</span><span class="chip" id="stn">Story map</span></div>
 </header>
 <main>
@@ -137,7 +138,7 @@ details.rule ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
 </style>
 <section id="play" hidden>
   <div class="sky" id="skyPlay"></div>
-  <div class="play"><div class="desk" id="doc"></div><div class="task" id="task"></div></div>
+  <div class="play"><div class="leftcol"><div class="desk" id="doc"></div><div class="sky mini" id="skyMini" hidden></div></div><div class="task" id="task"></div></div>
 </section>
 
 <style>
@@ -214,6 +215,15 @@ details.rule ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
 @keyframes ffloat{to{transform:translateY(-6px) rotate(3deg)}}
 @keyframes fpop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 @keyframes ffl{to{transform:scaleY(.75)}}
+</style>
+<style>
+.pals{display:flex;align-items:flex-end;gap:2px;margin:0 auto}
+.pals svg{width:34px;height:40px;transition:opacity .3s}
+.pals svg.off{opacity:.22;filter:grayscale(1)}
+.leftcol{display:flex;flex-direction:column;gap:14px}
+.sky.mini{border-radius:20px}
+@media(max-width:900px){.sky.mini{display:none!important}}
+@media(max-width:760px){.pals{display:none}}
 </style>
 <section id="end" hidden class="end"><div class="sky" id="skyEnd"></div><div class="book" id="endbox"></div></section>
 </main>
@@ -491,7 +501,9 @@ const total=()=>Object.values(P.best).reduce((a,b)=>a+b,0);
 const cleared=()=>{let n=0;while(P.done.includes(n))n++;return n};
 const friends=n=>[0,1,3,4,6,7][Math.min(n,5)];
 const show=id=>{for(const s of ['intro','play','end'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)};
-const chips=()=>{$('#sc').textContent=S?S.score:total();$('#fr').textContent=friends(cleared());$('#stn').textContent=S?`Chapter ${S.lvl+1} of ${LEVELS.length}`:'Story map'};
+const PALS=['squirrel','fox','fox','bear','deer','deer','hedgehog'];
+const chips=()=>{const pe=$('#pals');if(pe){const j=friends(cleared());pe.innerHTML=PALS.map((a,k)=>icon(a).replace('<svg','<svg class="'+(k<j?'':'off')+'"')).join('')}
+  $('#sc').textContent=S?S.score:total();$('#fr').textContent=friends(cleared());$('#stn').textContent=S?`Chapter ${S.lvl+1} of ${LEVELS.length}`:'Story map'};
 $('.book .small').textContent='Six chapters on accounts payable. Each chapter starts easy and ends with a bonus. Total 10–15 minutes. All animal customers and amounts are made up.';
 
 function renderMap(){
@@ -501,10 +513,11 @@ function renderMap(){
   $('#go').textContent=next<0?'Read the story again':P.done.length?`Fly on: ${LEVELS[next].name}`:'Let\'s fly!';
   const c=cleared();drawSky($('#skyIntro'),Math.min(c,5),c,{party:c>=6});chips();
 }
-function startLevel(i){S={lvl:i,ch:0,score:0,got:0};show('play');drawSky($('#skyPlay'),i,i,{from:Math.max(0,i-1)});renderCh();}
+function startLevel(i){S={lvl:i,ch:0,score:0,got:0};show('play');drawSky($('#skyPlay'),i,i,{from:Math.max(0,i-1)});drawSky($('#skyMini'),i,i,{});renderCh();}
 const lootRow=(L,fresh)=>`<div class="loot">${L.chs.map((_,k)=>lootSvg(L.a,k<S.got,fresh&&k===S.got-1)).join('')}<span>&nbsp;${S.got} of ${L.chs.length} ${L.loot}</span></div>`;
 
 function renderCh(){
+  $('#skyPlay').hidden=S.ch>0;$('#skyMini').hidden=S.ch===0;
   const L=LEVELS[S.lvl],c=L.chs[S.ch];
   S.tries=0;S.hinted=false;S.solved=false;S.seq=[];S.sort={};
   $('#doc').innerHTML=DOCS[c.doc]();
@@ -516,7 +529,7 @@ function renderCh(){
   if(c.t==='sort')body=`<p class="small">Each right pick gets a check mark straight away.</p>`+c.items.map((it,k)=>`<div class="sortrow${c.buckets.some(b=>b.length>12)?' wide':''}" data-r="${k}"><span>${it[0]}</span><div class="bk">${c.buckets.map(b=>`<button data-k="${k}" data-b="${esc(b)}">${b}</button>`).join('')}</div></div>`).join('');
   $('#task').innerHTML=`<div class="meta">Chapter ${S.lvl+1}: ${L.name} · question ${S.ch+1} of ${L.chs.length}${c.adv?' · <span style="color:var(--party)">Bonus challenge</span>':''}</div>${lootRow(L)}${S.ch===0?`<p class="invite">${L.invite}</p>`:''}
   <div class="who">${icon(L.a)}<div class="bubble" id="say">${S.ch===0?L.intro:['Next one!','Ooh, here\'s another.','You\'re doing great.','Keep going!'][S.ch%4]}</div></div>
-  <details class="rule"${S.ch===0?' open':''}><summary>${L.friend==='everyone'?'Party notes':L.friend.replace(/^the /,'The ')+'\'s notes'}: read me first</summary><ul>${L.rule.map(r=>`<li>${r}</li>`).join('')}</ul></details>
+  <details class="rule"${S.ch===0?' open':''}><summary>${L.friend==='everyone'?'Party notes':(n=>n+(n.endsWith('s')?'\' notes':'\'s notes'))(L.friend.replace(/^the /,'The '))}: read me first</summary><ul>${L.rule.map(r=>`<li>${r}</li>`).join('')}</ul></details>
   <h2 class="ask">${c.ask}</h2>${body}
   <div class="row"><button class="btn ghost" id="hint">Show a hint</button></div><div id="hintbox"></div><div id="fb" aria-live="polite"></div>`;
   $('#doc').classList.toggle('picking',c.t==='pick');chips();
@@ -594,7 +607,7 @@ document.addEventListener('click',e=>{
   if(t.id==='reset'){P={done:[],best:{}};save();renderMap();return}
   if(!S)return;
   const c=LEVELS[S.lvl].chs[S.ch];
-  if(t.id==='nx'){if(S.ch+1<LEVELS[S.lvl].chs.length){S.ch++;renderCh();$('#play').scrollIntoView({block:'start'})}else finishLevel();return}
+  if(t.id==='nx'){if(S.ch+1<LEVELS[S.lvl].chs.length){S.ch++;renderCh();window.scrollTo(0,0)}else finishLevel();return}
   if(S.solved)return;
   if(t.id==='hint'){S.hinted=true;showHint();return}
   if(t.dataset.o){if(t.dataset.o===c.ans){t.classList.add('ok');win()}else{t.classList.add('no');t.disabled=true;miss()}return}
